@@ -4,6 +4,54 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TupleLoom — Multi-Engine SQL &amp; Collaborative ERD Studio</title>
+    <meta
+      name="description"
+      content="TupleLoom is a free browser-based ERD designer and multi-engine SQL studio running PostgreSQL 16, SQLite, and DuckDB in WebAssembly with smart data seeding, schema linting, and real-time collaboration."
+    />
+    <meta
+      name="keywords"
+      content="TupleLoom, ERD designer, SQL playground, PostgreSQL WASM, PGlite, SQLite online, DuckDB WASM, database schema design, collaborative ERD, SQL studio"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f1117" />
+    <link rel="canonical" href="https://tupleloom.onrender.com/" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TupleLoom" />
+    <meta property="og:title" content="TupleLoom — Multi-Engine SQL &amp; Collaborative ERD Studio" />
+    <meta
+      property="og:description"
+      content="Design interactive ERD diagrams and execute real PostgreSQL, SQLite, and DuckDB SQL directly in your browser with smart data seeding and real-time team collaboration."
+    />
+    <meta property="og:url" content="https://tupleloom.onrender.com/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="TupleLoom — Multi-Engine SQL &amp; Collaborative ERD Studio" />
+    <meta
+      name="twitter:description"
+      content="Free browser-based ERD designer &amp; multi-engine WebAssembly SQL studio (PostgreSQL, SQLite, DuckDB) with real-time collaboration."
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TupleLoom",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://tupleloom.onrender.com/",
+        "description": "Local-first multi-engine WebAssembly SQL studio (PostgreSQL 16, SQLite, DuckDB) and real-time collaborative ERD designer with 26 database templates, smart data seeder, and schema linter.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,6 +62,16 @@
   </head>
   <body class="bg-[var(--tl-bg)] text-[var(--tl-text)] antialiased selection:bg-[var(--tl-accent-soft)] selection:text-[var(--tl-accent-text)]">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 720px; margin: 40px auto; padding: 24px; font-family: sans-serif; color: #e5e7eb;">
+        <h1>TupleLoom — Multi-Engine SQL &amp; Collaborative ERD Studio</h1>
+        <p>
+          Design database schemas visually, run real PostgreSQL 16, SQLite, and DuckDB SQL directly in your browser via WebAssembly,
+          generate realistic test data, lint schemas, export DDL/ORM code, and collaborate in real time.
+        </p>
+        <p>Please enable JavaScript to launch the TupleLoom Studio.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
