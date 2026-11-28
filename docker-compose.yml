@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tupleloom-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tupleloom}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tupleloom_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-tupleloom}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - tupleloom_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tupleloom} -d ${POSTGRES_DB:-tupleloom}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    container_name: tupleloom-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      HOST: 0.0.0.0
+      API_URL: ${API_URL:-http://localhost:8080}
+      WEB_URL: ${WEB_URL:-http://localhost:8080}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://tupleloom:tupleloom_secret@postgres:5432/tupleloom?schema=public}
+      JWT_SECRET: ${JWT_SECRET:-tupleloom-change-me-in-production-jwt-secret-32chars}
+      COOKIE_SECRET: ${COOKIE_SECRET:-tupleloom-change-me-in-production-cookie-secret}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+    expose:
+      - "4000"
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    container_name: tupleloom-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+volumes:
+  tupleloom_pgdata:
+    name: tupleloom_pgdata

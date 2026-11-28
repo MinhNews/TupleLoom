@@ -1,0 +1,31 @@
+# Dependencies & build artifacts
+node_modules
+**/node_modules
+dist
+**/dist
+build
+coverage
+*.tsbuildinfo
+
+# Git & local secrets (NEVER bake secrets into images)
+.git
+.gitignore
+.env
+.env.*
+apps/api/.env
+apps/api/.env.*
+apps/api/.data
+
+# IDE, OS, AI tooling & docs
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+.agents
+.claude
+.gitnexus
+AGENTS.md
+CLAUDE.md
+docs
+*.log
+npm-debug.log*

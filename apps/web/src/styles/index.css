@@ -1,0 +1,286 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   TupleLoom Design System
+   - Precision Swiss/DevTool surface tokens (crisp 1px hairlines, zero bloat)
+   - Emil Kowalski custom easing curves, tactile press feedback, @starting-style
+   - Accessible reduced-motion & pointer-fine hover gating
+   ========================================================================== */
+
+:root {
+  /* Custom Easing Curves (stronger than weak built-in CSS easings) */
+  --tl-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --tl-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --tl-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --tl-bg: #0b0d12;
+  --tl-bg-elevated: #11141d;
+  --tl-bg-panel: #151924;
+  --tl-bg-hover: #1c2231;
+  --tl-bg-active: #232a3d;
+  --tl-border: #222839;
+  --tl-border-strong: #323b52;
+  --tl-text: #eef1f8;
+  --tl-text-muted: #9aa4bc;
+  --tl-text-subtle: #667089;
+  --tl-canvas-dot: rgba(148, 163, 184, 0.16);
+  --tl-canvas-line: rgba(148, 163, 184, 0.08);
+  --tl-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
+}
+
+html.light {
+  color-scheme: light;
+  --tl-bg: #f7f7f8;
+  --tl-bg-elevated: #ffffff;
+  --tl-bg-panel: #fcfcfd;
+  --tl-bg-hover: #eef1f6;
+  --tl-bg-active: #e4e8f0;
+  --tl-border: #e3e6ed;
+  --tl-border-strong: #cbd2df;
+  --tl-text: #0f172a;
+  --tl-text-muted: #475569;
+  --tl-text-subtle: #8b95a7;
+  --tl-canvas-dot: rgba(15, 23, 42, 0.14);
+  --tl-canvas-line: rgba(15, 23, 42, 0.06);
+  --tl-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+}
+
+/* Accent Color Palettes */
+html[data-accent='indigo'],
+:root {
+  --tl-accent: #6366f1;
+  --tl-accent-hover: #4f46e5;
+  --tl-accent-soft: rgba(99, 102, 241, 0.14);
+  --tl-accent-text: #818cf8;
+  --tl-accent-ring: rgba(99, 102, 241, 0.42);
+}
+
+html[data-accent='emerald'] {
+  --tl-accent: #10b981;
+  --tl-accent-hover: #059669;
+  --tl-accent-soft: rgba(16, 185, 129, 0.14);
+  --tl-accent-text: #34d399;
+  --tl-accent-ring: rgba(16, 185, 129, 0.42);
+}
+
+html[data-accent='cyan'] {
+  --tl-accent: #06b6d4;
+  --tl-accent-hover: #0891b2;
+  --tl-accent-soft: rgba(6, 182, 212, 0.14);
+  --tl-accent-text: #22d3ee;
+  --tl-accent-ring: rgba(6, 182, 212, 0.42);
+}
+
+html[data-accent='amber'] {
+  --tl-accent: #f59e0b;
+  --tl-accent-hover: #d97706;
+  --tl-accent-soft: rgba(245, 158, 11, 0.14);
+  --tl-accent-text: #fbbf24;
+  --tl-accent-ring: rgba(245, 158, 11, 0.42);
+}
+
+html[data-accent='rose'] {
+  --tl-accent: #f43f5e;
+  --tl-accent-hover: #e11d48;
+  --tl-accent-soft: rgba(244, 63, 94, 0.14);
+  --tl-accent-text: #fb7185;
+  --tl-accent-ring: rgba(244, 63, 94, 0.42);
+}
+
+html[data-accent='violet'] {
+  --tl-accent: #8b5cf6;
+  --tl-accent-hover: #7c3aed;
+  --tl-accent-soft: rgba(139, 92, 246, 0.14);
+  --tl-accent-text: #a78bfa;
+  --tl-accent-ring: rgba(139, 92, 246, 0.42);
+}
+
+html.light[data-accent='indigo'] {
+  --tl-accent-text: #4f46e5;
+}
+html.light[data-accent='emerald'] {
+  --tl-accent-text: #059669;
+}
+html.light[data-accent='cyan'] {
+  --tl-accent-text: #0891b2;
+}
+html.light[data-accent='amber'] {
+  --tl-accent-text: #d97706;
+}
+html.light[data-accent='rose'] {
+  --tl-accent-text: #e11d48;
+}
+html.light[data-accent='violet'] {
+  --tl-accent-text: #7c3aed;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Tactile button physics: explicit properties only (never transition: all) */
+.tl-pressable {
+  transition:
+    transform 160ms var(--tl-ease-out),
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.tl-pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Occasional Modal entrance: scale(0.96) + opacity (never scale(0)) */
+.tl-modal-backdrop {
+  opacity: 1;
+  transition: opacity 180ms var(--tl-ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.tl-modal-surface {
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: center;
+  transition:
+    opacity 200ms var(--tl-ease-out),
+    transform 200ms var(--tl-ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* Interruptible Toast entrance using percentage translateY (Sonner-style) */
+.tl-toast-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 260ms ease,
+    transform 320ms var(--tl-ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(100%) scale(0.97);
+  }
+}
+
+/* Switch thumb physics */
+.tl-switch-thumb {
+  transition: transform 160ms var(--tl-ease-out);
+}
+
+/* Hover-only micro-elevation gated for pointer devices (never stuck on touch) */
+@media (hover: hover) and (pointer: fine) {
+  .tl-card-interactive {
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+}
+
+/* Reduced motion: preserve opacity comprehension, drop transform motion */
+@media (prefers-reduced-motion: reduce) {
+  .tl-pressable:active:not(:disabled) {
+    transform: none;
+  }
+
+  .tl-modal-surface,
+  .tl-toast-item {
+    transform: none;
+    transition: opacity 150ms ease;
+
+    @starting-style {
+      opacity: 0;
+      transform: none;
+    }
+  }
+}
+
+/* Canvas background presets */
+.tl-canvas-dots {
+  background-image: radial-gradient(var(--tl-canvas-dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+.tl-canvas-lines {
+  background-image:
+    linear-gradient(to right, var(--tl-canvas-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--tl-canvas-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Slim DevTool scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tl-border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tl-text-subtle);
+}
+
+/* React Flow theme integration */
+.react-flow__controls {
+  border: 1px solid var(--tl-border-strong) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: var(--tl-shadow) !important;
+}
+
+.react-flow__controls-button {
+  background-color: var(--tl-bg-elevated) !important;
+  border-bottom: 1px solid var(--tl-border) !important;
+  color: var(--tl-text-muted) !important;
+  fill: var(--tl-text-muted) !important;
+}
+
+.react-flow__controls-button:hover {
+  background-color: var(--tl-bg-hover) !important;
+  color: var(--tl-text) !important;
+  fill: var(--tl-text) !important;
+}
+
+.react-flow__minimap {
+  background-color: var(--tl-bg-panel) !important;
+  border: 1px solid var(--tl-border-strong) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}

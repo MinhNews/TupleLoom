@@ -1,0 +1,36 @@
+{
+  "name": "tupleloom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-First Multi-Engine SQL & Collaborative ERD Studio",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=@tupleloom/web",
+    "dev:api": "npm run dev --workspace=@tupleloom/api",
+    "build": "npm run build --workspace=@tupleloom/shared && npm run build --workspace=@tupleloom/web && npm run build --workspace=@tupleloom/api",
+    "typecheck": "npm run typecheck --workspace=@tupleloom/shared && npm run typecheck --workspace=@tupleloom/web && npm run typecheck --workspace=@tupleloom/api",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspace=@tupleloom/shared && npm run test --workspace=@tupleloom/web && npm run test --workspace=@tupleloom/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "eslint": "^9.22.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
+    "vitest": "^3.0.9"
+  }
+}
