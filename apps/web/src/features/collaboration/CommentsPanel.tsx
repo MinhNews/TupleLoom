@@ -88,7 +88,10 @@ export function CommentsPanel() {
   };
 
   return (
-    <aside className="flex w-80 shrink-0 flex-col border-l border-[var(--tl-border)] bg-[var(--tl-bg-elevated)]">
+    <aside className="fixed inset-x-0 bottom-0 z-30 flex h-[70dvh] w-full flex-col rounded-t-2xl border-t border-[var(--tl-border-strong)] bg-[var(--tl-bg-elevated)] shadow-2xl md:static md:z-auto md:h-full md:w-80 md:shrink-0 md:rounded-none md:border-t-0 md:border-l md:border-[var(--tl-border)] md:shadow-none">
+      <div className="flex justify-center pt-2 pb-0.5 md:hidden" aria-hidden="true">
+        <span className="h-1 w-10 rounded-full bg-[var(--tl-border-strong)]" />
+      </div>
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[var(--tl-border)] px-3.5 py-2.5">
         <div className="flex items-center gap-2 text-xs font-semibold">

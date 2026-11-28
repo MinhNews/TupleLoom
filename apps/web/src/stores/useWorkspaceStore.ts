@@ -7,7 +7,6 @@ import type {
 import { get as idbGet, set as idbSet } from 'idb-keyval';
 import { create } from 'zustand';
 import { diffSchemas } from '@/core/diff/schemaDiff';
-import { createStarterSchema } from '@/core/templates/starterSchema';
 import { createSchemaFromPrompt, SCHEMA_TEMPLATES } from '@/core/templates/templates';
 import { apiClient, getApiAccessToken, type CloudProjectDto } from '@/services/apiClient';
 import { useSchemaStore } from '@/stores/useSchemaStore';
@@ -146,36 +145,12 @@ function persistProjectsAsync(projects: StoredProject[]): void {
   });
 }
 
-function makeDefaultProject(): StoredProject {
-  const starter = createStarterSchema();
-  const now = new Date().toISOString();
-  return {
-    id: starter.id,
-    schema: starter,
-    snapshots: [
-      {
-        id: 'snap_initial_v1',
-        projectId: starter.id,
-        label: 'v1.0 — Initial Starter',
-        summary: 'E-Commerce Core (5 tables, 4 foreign keys)',
-        schema: starter,
-        createdAt: now,
-      },
-    ],
-    starred: true,
-    trashed: false,
-    storageMode: 'local',
-    createdAt: now,
-    updatedAt: now,
-  };
-}
-
 const initialNav = readInitialNavState();
 
 export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   activeView: initialNav.activeView,
   activeProjectId: initialNav.activeProjectId,
-  projects: [makeDefaultProject()],
+  projects: [],
   hydrated: false,
   syncing: false,
 
@@ -187,10 +162,7 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
     }
     try {
       const saved = await idbGet<StoredProject[]>(IDB_PROJECTS_KEY);
-      const list = Array.isArray(saved) && saved.length > 0 ? saved : [makeDefaultProject()];
-      if (!(Array.isArray(saved) && saved.length > 0)) {
-        persistProjectsAsync(list);
-      }
+      const list = Array.isArray(saved) ? saved : [];
 
       const { activeView, activeProjectId } = get();
       if (activeView === 'studio' && activeProjectId) {

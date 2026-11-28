@@ -898,7 +898,7 @@ function SettingRow({
   children: ReactNode;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-[var(--tl-border)] pb-4 last:border-b-0 last:pb-0">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 border-b border-[var(--tl-border)] pb-4 last:border-b-0 last:pb-0">
       <div className="min-w-0">
         <div className="text-xs font-medium text-[var(--tl-text)]">{title}</div>
         {description && (

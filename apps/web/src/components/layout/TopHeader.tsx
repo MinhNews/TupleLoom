@@ -125,7 +125,7 @@ export function TopHeader() {
   };
 
   return (
-    <header className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-[var(--tl-border)] bg-[var(--tl-bg-elevated)] px-3 select-none">
+    <header className="flex h-12 shrink-0 items-center justify-between gap-1.5 sm:gap-2 border-b border-[var(--tl-border)] bg-[var(--tl-bg-elevated)] px-2 sm:px-3 select-none">
       {/* Left: Sidebar Toggle + Application Menu (Logo) + Workspace Name */}
       <div className="flex items-center gap-2 min-w-0">
         <Button
@@ -241,7 +241,22 @@ export function TopHeader() {
       </div>
 
       {/* Center: Engine Switcher + Command Palette trigger */}
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Compact Engine Selector on Mobile/Tablet (< lg) */}
+        <select
+          aria-label={t('header.engine')}
+          disabled={myRole === 'viewer'}
+          value={schema.engine}
+          onChange={(e) => handleEngineChange(e.target.value as EngineType)}
+          className="lg:hidden rounded-lg border border-[var(--tl-border)] bg-[var(--tl-bg-panel)] px-2 py-1 text-[11px] font-medium text-[var(--tl-text)] focus:border-[var(--tl-accent)] focus:outline-none"
+        >
+          {ENGINE_OPTIONS.map((opt) => (
+            <option key={opt.id} value={opt.id}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
+
         <div
           className="hidden lg:flex items-center rounded-lg border border-[var(--tl-border)] bg-[var(--tl-bg-panel)] p-0.5 shrink-0"
           role="group"
@@ -274,7 +289,7 @@ export function TopHeader() {
           type="button"
           onClick={() => openModal('command')}
           title={`${t('header.commandPalette')} (Ctrl+K)`}
-          className="tl-pressable flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[var(--tl-border)] bg-[var(--tl-bg-panel)] px-2.5 py-1.5 text-xs text-[var(--tl-text-muted)] hover:border-[var(--tl-border-strong)] hover:text-[var(--tl-text)] cursor-pointer"
+          className="hidden sm:flex tl-pressable items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[var(--tl-border)] bg-[var(--tl-bg-panel)] px-2.5 py-1.5 text-xs text-[var(--tl-text-muted)] hover:border-[var(--tl-border-strong)] hover:text-[var(--tl-text)] cursor-pointer"
         >
           <Command className="h-3.5 w-3.5 shrink-0" />
           <span className="hidden 2xl:inline">{t('header.commandPalette')}</span>
@@ -283,12 +298,13 @@ export function TopHeader() {
       </div>
 
       {/* Right: Versions + Export + Share + Auth + VI/EN + Theme + Settings */}
-      <div className="flex items-center gap-1.5 shrink-0">
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <Button
           variant="ghost"
           size="icon"
           onClick={() => openModal('versions')}
           title={t('versions.title')}
+          className="hidden sm:inline-flex"
         >
           <History className="h-4 w-4" />
         </Button>
@@ -375,14 +391,14 @@ export function TopHeader() {
           </Button>
         )}
 
-        <div className="h-4 w-px bg-[var(--tl-border)] mx-0.5" />
+        <div className="hidden sm:block h-4 w-px bg-[var(--tl-border)] mx-0.5" />
 
         <Button
           variant="ghost"
           size="sm"
           onClick={handleToggleLanguage}
           title={t('header.switchLanguage')}
-          className="px-2 font-mono text-[11px]"
+          className="hidden sm:inline-flex px-2 font-mono text-[11px]"
         >
           <Globe className="h-3.5 w-3.5" />
           <span>{settings.general.language.toUpperCase()}</span>
@@ -393,6 +409,7 @@ export function TopHeader() {
           size="icon"
           onClick={handleToggleTheme}
           title={t('header.toggleTheme')}
+          className="hidden sm:inline-flex"
         >
           {isLightEffective ? (
             <Moon className="h-4 w-4" />

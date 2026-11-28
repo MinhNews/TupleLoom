@@ -56,7 +56,7 @@ export function MainWorkspace() {
                 type="button"
                 onClick={() => setMainTab(tab.id)}
                 className={cn(
-                  'tl-pressable relative flex items-center gap-1.5 rounded-[6px] px-3 py-1 text-xs font-medium cursor-pointer whitespace-nowrap',
+                  'tl-pressable relative flex items-center gap-1.5 rounded-[6px] px-2.5 sm:px-3 py-1 text-xs font-medium cursor-pointer whitespace-nowrap',
                   active
                     ? 'bg-[var(--tl-bg)] text-[var(--tl-text)] border border-[var(--tl-border)]'
                     : 'text-[var(--tl-text-muted)] hover:text-[var(--tl-text)] hover:bg-[var(--tl-bg-hover)] border border-transparent',
@@ -76,7 +76,7 @@ export function MainWorkspace() {
       </div>
 
       {/* Main Content Area */}
-      <div className={cn('flex-1 min-h-0', isFullBleed ? 'overflow-hidden' : 'overflow-auto p-6')}>
+      <div className={cn('flex-1 min-h-0', isFullBleed ? 'overflow-hidden' : 'overflow-auto p-3 sm:p-6')}>
         {activeMainTab === 'erd' && <ErdCanvas />}
         {activeMainTab === 'sql' && <SqlPlayground />}
         {activeMainTab === 'data' && <DataExplorer />}

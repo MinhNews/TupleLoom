@@ -449,8 +449,8 @@ function ErdCanvasInner() {
         className="relative flex-1 min-w-0 h-full"
         onMouseMove={handleCanvasPointerMove}
       >
-        {/* Floating Figma-style Canvas Toolbar */}
-        <div className="absolute left-3 top-3 z-20 flex flex-wrap items-center gap-1 rounded-xl border border-[var(--tl-border-strong)] bg-[var(--tl-bg-elevated)]/95 p-1 shadow-md backdrop-blur-sm select-none">
+        {/* Floating Canvas Toolbar (horizontally scrollable single row on mobile) */}
+        <div className="absolute left-2.5 sm:left-3 top-2.5 sm:top-3 z-20 flex max-w-[calc(100%-1.25rem)] sm:max-w-[calc(100%-1.5rem)] flex-nowrap sm:flex-wrap items-center gap-1 overflow-x-auto rounded-xl border border-[var(--tl-border-strong)] bg-[var(--tl-bg-elevated)]/95 p-1 shadow-md backdrop-blur-sm select-none">
           {isReadOnly ? (
             <span className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500/15 px-2.5 py-1 text-[11px] font-medium text-amber-400">
               <Eye className="h-3.5 w-3.5" />
@@ -564,6 +564,7 @@ function ErdCanvasInner() {
           <Controls showInteractive={false} />
           {canvasSettings.showMinimap && (
             <MiniMap
+              className="hidden sm:block"
               pannable
               zoomable
               nodeColor={(n) => {

@@ -44,7 +44,7 @@ export function Modal({
   return (
     <div
       className={cn(
-        'fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]',
+        'fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-[2px]',
         !instant && 'tl-modal-backdrop',
       )}
       onMouseDown={(event) => {
@@ -57,14 +57,14 @@ export function Modal({
     >
       <div
         className={cn(
-          'w-full overflow-hidden rounded-xl border border-[var(--tl-border-strong)]',
+          'flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-xl border border-[var(--tl-border-strong)]',
           'bg-[var(--tl-bg-elevated)] text-[var(--tl-text)] shadow-[var(--tl-shadow)]',
           !instant && 'tl-modal-surface',
           maxWidthClass,
         )}
       >
         {!hideHeader && (
-          <div className="flex items-start justify-between gap-4 border-b border-[var(--tl-border)] px-5 py-4">
+          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--tl-border)] px-4 py-3 sm:px-5 sm:py-4">
             <div className="min-w-0">
               {title && (
                 <h2 className="text-sm font-semibold tracking-[-0.02em]">{title}</h2>

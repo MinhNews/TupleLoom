@@ -50,11 +50,12 @@ interface PersistedUiLayout {
 }
 
 function readInitialUiLayout(): PersistedUiLayout {
+  const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768;
   const defaults: PersistedUiLayout = {
     activeMainTab: 'erd',
     activeBottomTab: 'console',
-    isSidebarOpen: true,
-    isBottomPanelOpen: true,
+    isSidebarOpen: !isMobileViewport,
+    isBottomPanelOpen: !isMobileViewport,
   };
   if (typeof window === 'undefined') return defaults;
   try {
@@ -75,8 +76,12 @@ function readInitialUiLayout(): PersistedUiLayout {
         parsed.activeBottomTab === 'explain'
           ? parsed.activeBottomTab
           : defaults.activeBottomTab,
-      isSidebarOpen:
-        typeof parsed.isSidebarOpen === 'boolean' ? parsed.isSidebarOpen : defaults.isSidebarOpen,
+      // On mobile screens, always start with sidebar collapsed so the canvas isn't covered on load
+      isSidebarOpen: isMobileViewport
+        ? false
+        : typeof parsed.isSidebarOpen === 'boolean'
+          ? parsed.isSidebarOpen
+          : defaults.isSidebarOpen,
       isBottomPanelOpen:
         typeof parsed.isBottomPanelOpen === 'boolean'
           ? parsed.isBottomPanelOpen

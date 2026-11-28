@@ -46,7 +46,7 @@ export function StatusBar() {
   const isCloudSynced = activeStorageMode === 'cloud' && (Boolean(user) || Boolean(activeShareToken));
 
   return (
-    <footer className="flex h-7 shrink-0 items-center justify-between gap-3 border-t border-[var(--tl-border)] bg-[var(--tl-bg-elevated)] px-3 text-[11px] text-[var(--tl-text-muted)] select-none">
+    <footer className="flex h-7 shrink-0 items-center justify-between gap-2 sm:gap-3 border-t border-[var(--tl-border)] bg-[var(--tl-bg-elevated)] px-2 sm:px-3 text-[11px] text-[var(--tl-text-muted)] select-none">
       <div className="flex items-center gap-3 min-w-0">
         {isCloudSynced ? (
           <button
@@ -116,7 +116,7 @@ export function StatusBar() {
         <button
           type="button"
           onClick={() => openModal('shortcuts')}
-          className="tl-pressable inline-flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-[var(--tl-bg-hover)] hover:text-[var(--tl-text)] cursor-pointer"
+          className="hidden md:inline-flex tl-pressable items-center gap-1 rounded px-1.5 py-0.5 hover:bg-[var(--tl-bg-hover)] hover:text-[var(--tl-text)] cursor-pointer"
         >
           <Keyboard className="h-3 w-3 shrink-0" />
           <span>{t('statusBar.shortcuts')} (?)</span>
