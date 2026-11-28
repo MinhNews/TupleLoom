@@ -3,7 +3,7 @@
 > **Local-First Multi-Engine SQL Studio & Real-time Collaborative ERD Designer**
 
 <p align="center">
-  <a href="#english"><strong>English</strong></a> &nbsp;·&nbsp; <a href="#tiếng-việt"><strong>Tiếng Việt</strong></a>
+  <a href="https://tupleloom.onrender.com"><strong>Live Web App (tupleloom.onrender.com)</strong></a> &nbsp;·&nbsp; <a href="#english"><strong>English</strong></a> &nbsp;·&nbsp; <a href="#tiếng-việt"><strong>Tiếng Việt</strong></a>
 </p>
 
 ---
@@ -14,7 +14,9 @@
 
 ### Overview
 
-**TupleLoom** is a modern, browser-based database design and SQL studio built for developers, students, and engineering teams. It combines a **Figma-style interactive ERD canvas**, an in-browser **WebAssembly multi-engine SQL runtime** (**PostgreSQL 16**, **SQLite**, **DuckDB**), a **smart FK-safe data seeder**, **visual query & schema diagnostics**, and **real-time multiplayer collaboration**.
+**TupleLoom** is a modern, browser-based database design and SQL studio built for developers, students, and engineering teams. It combines an **interactive visual ERD canvas**, an in-browser **WebAssembly multi-engine SQL runtime** (**PostgreSQL 16**, **SQLite**, **DuckDB**), a **smart FK-safe data seeder**, **visual query & schema diagnostics**, and **real-time multiplayer collaboration**.
+
+**Try it online:** [https://tupleloom.onrender.com](https://tupleloom.onrender.com)
 
 TupleLoom works **100% offline in Guest Mode** directly in the browser (persisted via IndexedDB), and seamlessly upgrades to **Cloud Sync & Real-time Collaboration** when signed in with Email/Password, Google, or GitHub.
 
@@ -26,7 +28,7 @@ TupleLoom works **100% offline in Guest Mode** directly in the browser (persiste
   - Execute real **PostgreSQL 16** (`PGlite` with IndexedDB persistence), **SQLite** (`sql.js` with `.sqlite`/`.db` import & export), and **DuckDB-WASM** (fast OLAP analytics with CSV/JSON ingestion) directly in the browser—no local database installation required.
   - Automatic per-project database isolation when switching workspaces or engines.
 
-- **Figma-Style Workspace & Interactive ERD Canvas**
+- **Modern Project Workspace & Interactive ERD Canvas**
   - Project dashboard with **Recents**, **Templates**, **Drafts**, **Cloud & Shared**, **Starred**, and **Trash**, complete with live **SVG mini-ERD previews**, grid/list view, search, and inline renaming.
   - **26 curated database templates** across 8 domains (*Commerce, Education, Healthcare, SaaS & Dev, Finance, Logistics, Media & Social, Hospitality*) ready to launch in one click.
   - Interactive `@xyflow/react` canvas featuring drag-and-drop tables, crow's-foot FK relations, Domain Frames, Sticky Notes, `dagre` auto-layout, Undo/Redo (`zundo`), and a compact top-left **Application Menu** (`File / Edit / View / Object / Database`).
@@ -159,11 +161,14 @@ TupleLoom/
 │       │   ├── modules/
 │       │   │   ├── auth/                # Auth, JWT refresh rotation & Google/GitHub OAuth2
 │       │   │   ├── projects/            # Project CRUD, cloud migration & RBAC checks
-│       │   │   └── collaboration/       # Sharing, members, comments & Socket.io gateway
+│       │   │   ├── collaboration/       # Sharing, members, comments & Socket.io gateway
+│       │   │   └── static/              # Unified SPA static serving with WASM COOP/COEP headers
 │       │   ├── repositories/            # Prisma PostgreSQL & zero-setup Local JSON repositories
 │       │   └── index.ts                 # Fastify server bootstrap
 │       ├── tests/                       # API, Auth & Socket.io collaboration tests
 │       └── .env.example
+├── Dockerfile                           # Unified single-service production image (Web + API)
+├── render.yaml                          # Render.com one-click Blueprint deployment config
 ├── docker-compose.yml                   # One-command Postgres 16 + API + Web stack
 ├── .env.docker.example                  # Docker environment template
 ├── eslint.config.js
@@ -248,7 +253,9 @@ MIT
 
 ### Giới thiệu
 
-**TupleLoom** là ứng dụng thiết kế cơ sở dữ liệu (ERD) và phòng thực hành SQL chạy ngay trên trình duyệt, dành cho lập trình viên, sinh viên và đội ngũ kỹ thuật. Ứng dụng kết hợp **bảng vẽ ERD trực quan theo phong cách Figma**, **bộ máy thực thi SQL đa nền tảng chạy bằng WebAssembly** (**PostgreSQL 16**, **SQLite**, **DuckDB**), **công cụ tạo dữ liệu mẫu thông minh**, **phân tích truy vấn & kiểm toán Schema**, cùng **cộng tác thời gian thực (Multiplayer)**.
+**TupleLoom** là ứng dụng thiết kế cơ sở dữ liệu (ERD) và phòng thực hành SQL chạy ngay trên trình duyệt, dành cho lập trình viên, sinh viên và đội ngũ kỹ thuật. Ứng dụng kết hợp **bảng vẽ ERD tương tác trực quan**, **bộ máy thực thi SQL đa nền tảng chạy bằng WebAssembly** (**PostgreSQL 16**, **SQLite**, **DuckDB**), **công cụ tạo dữ liệu mẫu thông minh**, **phân tích truy vấn & kiểm toán Schema**, cùng **cộng tác thời gian thực (Multiplayer)**.
+
+**Trải nghiệm trực tuyến:** [https://tupleloom.onrender.com](https://tupleloom.onrender.com)
 
 TupleLoom hoạt động **100% offline ở chế độ Khách (Guest Mode)** lưu trực tiếp trên trình duyệt (IndexedDB), và có thể nâng cấp mượt mà lên **Đồng bộ Cloud & Cộng tác nhóm** khi đăng nhập bằng Email/Mật khẩu, Google hoặc GitHub.
 
@@ -260,7 +267,7 @@ TupleLoom hoạt động **100% offline ở chế độ Khách (Guest Mode)** l�
   - Chạy trực tiếp **PostgreSQL 16** (`PGlite` lưu bền vững trên IndexedDB), **SQLite** (`sql.js` hỗ trợ nhập/xuất file `.sqlite`/`.db`), và **DuckDB-WASM** (phân tích dữ liệu OLAP, nạp CSV/JSON) mà không cần cài đặt Database trên máy.
   - Tự động cô lập dữ liệu giữa từng dự án và từng engine khi chuyển đổi.
 
-- **Không gian làm việc & Bảng vẽ ERD kiểu Figma**
+- **Không gian làm việc hiện đại & Bảng vẽ ERD trực quan**
   - Trang quản lý dự án hỗ trợ **Gần đây**, **Mẫu có sẵn**, **Bản nháp**, **Cloud & Chia sẻ**, **Gắn sao** và **Thùng rác**, hiển thị **ảnh thu nhỏ Mini-ERD (SVG)**, chế độ xem Lưới/Danh sách, tìm kiếm và đổi tên trực tiếp.
   - **26 mẫu cơ sở dữ liệu chuẩn thực tế** thuộc 8 lĩnh vực (*Thương mại điện tử, Giáo dục, Y tế, SaaS & Dev, Tài chính, Vận tải, Truyền thông, Khách sạn & F&B*), tạo dự án chỉ với 1 lần nhấn.
   - Bảng vẽ `@xyflow/react` hỗ trợ kéo thả bảng, liên kết khóa ngoại crow's-foot, Khung nhóm (Domain Frame), Ghi chú (Sticky Note), tự động dàn trang (`dagre`), Hoàn tác/Làm lại (`zundo`) và **Menu ứng dụng** gọn gàng ở góc trên bên trái (`Tệp / Chỉnh sửa / Hiển thị / Đối tượng / Cơ sở dữ liệu`).
@@ -304,7 +311,7 @@ Xem chi tiết cấu trúc thư mục đầy đủ ở phần [Project Structure
 - `packages/shared/` — Định nghĩa kiểu dữ liệu TypeScript và schema kiểm định Zod dùng chung giữa Frontend và Backend.
 - `apps/web/` — Ứng dụng Studio phía trình duyệt (Dashboard, ERD Canvas, 3 Engine WASM, SQL Playground, Data Explorer, Smart Seeder, Linter, Exporter, Cài đặt, Song ngữ EN/VI).
 - `apps/api/` — Máy chủ API Fastify 5 + Prisma ORM + xác thực OAuth2 + cổng Socket.io cho cộng tác thời gian thực.
-- `docker/` & `docker-compose.yml` — Cấu hình đóng gói và chạy trọn bộ PostgreSQL 16 + API + Nginx.
+- `Dockerfile`, `render.yaml`, `docker/` & `docker-compose.yml` — Cấu hình triển khai 1 dịch vụ lên Render/Railway hoặc chạy Docker Compose (PostgreSQL 16 + API + Nginx).
 - `.github/workflows/ci.yml` — Luồng CI tự động kiểm tra Lint, Typecheck, Test và Build.
 
 ---
