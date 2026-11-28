@@ -1,10 +1,22 @@
-# TupleLoom
+<div align="center">
+  <a href="https://tupleloom.onrender.com">
+    <img src="./apps/web/public/favicon.svg" alt="TupleLoom Logo" width="84" height="84" />
+  </a>
 
-> **Local-First Multi-Engine SQL Studio & Real-time Collaborative ERD Designer**
+  <h1><a href="https://tupleloom.onrender.com">TupleLoom</a></h1>
 
-<p align="center">
-  <a href="https://tupleloom.onrender.com"><strong>Live Web App (tupleloom.onrender.com)</strong></a> &nbsp;·&nbsp; <a href="#english"><strong>English</strong></a> &nbsp;·&nbsp; <a href="#tiếng-việt"><strong>Tiếng Việt</strong></a>
-</p>
+  <p>
+    <strong>Local-First Multi-Engine SQL Studio &amp; Real-time Collaborative ERD Designer</strong>
+  </p>
+
+  <p>
+    <a href="https://tupleloom.onrender.com"><strong>Live Web App (tupleloom.onrender.com)</strong></a>
+    &nbsp;·&nbsp;
+    <a href="#english"><strong>English</strong></a>
+    &nbsp;·&nbsp;
+    <a href="#tiếng-việt"><strong>Tiếng Việt</strong></a>
+  </p>
+</div>
 
 ---
 
