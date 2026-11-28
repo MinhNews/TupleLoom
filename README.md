@@ -1,16 +1,16 @@
 <div align="center">
-  <a href="https://tupleloom.onrender.com" target="_blank" rel="noopener noreferrer">
+  <a href="https://tupleloom.id.vn" target="_blank" rel="noopener noreferrer">
     <img src="./apps/web/public/favicon.svg" alt="TupleLoom Logo" width="84" height="84" />
   </a>
 
-  <h1><a href="https://tupleloom.onrender.com" target="_blank" rel="noopener noreferrer">TupleLoom</a></h1>
+  <h1><a href="https://tupleloom.id.vn" target="_blank" rel="noopener noreferrer">TupleLoom</a></h1>
 
   <p>
     <strong>Local-First Multi-Engine SQL Studio &amp; Real-time Collaborative ERD Designer</strong>
   </p>
 
   <p>
-    <a href="https://tupleloom.onrender.com" target="_blank" rel="noopener noreferrer"><strong>Live Web App (tupleloom.onrender.com)</strong></a>
+    <a href="https://tupleloom.id.vn" target="_blank" rel="noopener noreferrer"><strong>Live Web App (tupleloom.id.vn)</strong></a>
     &nbsp;·&nbsp;
     <a href="#english"><strong>English</strong></a>
     &nbsp;·&nbsp;
@@ -28,7 +28,7 @@
 
 **TupleLoom** is a modern, browser-based database design and SQL studio built for developers, students, and engineering teams. It combines an **interactive visual ERD canvas**, an in-browser **WebAssembly multi-engine SQL runtime** (**PostgreSQL 16**, **SQLite**, **DuckDB**), a **smart FK-safe data seeder**, **visual query & schema diagnostics**, and **real-time multiplayer collaboration**.
 
-**Try it online:** <a href="https://tupleloom.onrender.com" target="_blank" rel="noopener noreferrer">https://tupleloom.onrender.com</a>
+**Try it online:** <a href="https://tupleloom.id.vn" target="_blank" rel="noopener noreferrer">https://tupleloom.id.vn</a>
 
 TupleLoom works **100% offline in Guest Mode** directly in the browser (persisted via IndexedDB), and seamlessly upgrades to **Cloud Sync & Real-time Collaboration** when signed in with Email/Password, Google, or GitHub.
 
@@ -267,7 +267,7 @@ MIT
 
 **TupleLoom** là ứng dụng thiết kế cơ sở dữ liệu (ERD) và phòng thực hành SQL chạy ngay trên trình duyệt, dành cho lập trình viên, sinh viên và đội ngũ kỹ thuật. Ứng dụng kết hợp **bảng vẽ ERD tương tác trực quan**, **bộ máy thực thi SQL đa nền tảng chạy bằng WebAssembly** (**PostgreSQL 16**, **SQLite**, **DuckDB**), **công cụ tạo dữ liệu mẫu thông minh**, **phân tích truy vấn & kiểm toán Schema**, cùng **cộng tác thời gian thực (Multiplayer)**.
 
-**Trải nghiệm trực tuyến:** <a href="https://tupleloom.onrender.com" target="_blank" rel="noopener noreferrer">https://tupleloom.onrender.com</a>
+**Trải nghiệm trực tuyến:** <a href="https://tupleloom.id.vn" target="_blank" rel="noopener noreferrer">https://tupleloom.id.vn</a>
 
 TupleLoom hoạt động **100% offline ở chế độ Khách (Guest Mode)** lưu trực tiếp trên trình duyệt (IndexedDB), và có thể nâng cấp mượt mà lên **Đồng bộ Cloud & Cộng tác nhóm** khi đăng nhập bằng Email/Mật khẩu, Google hoặc GitHub.
 

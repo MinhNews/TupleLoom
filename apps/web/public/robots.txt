@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://tupleloom.onrender.com/sitemap.xml
+Sitemap: https://tupleloom.id.vn/sitemap.xml
