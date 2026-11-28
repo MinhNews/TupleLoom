@@ -9,6 +9,7 @@ import { registerAuthRoutes } from './modules/auth/authRoutes.js';
 import { registerCollaborationRoutes } from './modules/collaboration/collaborationRoutes.js';
 import { attachSocketGateway } from './modules/collaboration/socketGateway.js';
 import { registerProjectRoutes } from './modules/projects/projectRoutes.js';
+import { registerWebStaticRoutes, resolveStaticWebDir } from './modules/static/webStaticRoutes.js';
 import { LocalJsonRepository } from './repositories/localJsonRepository.js';
 import { PrismaRepository } from './repositories/prismaRepository.js';
 import type { IDataRepository } from './repositories/types.js';
@@ -32,6 +33,7 @@ export interface HealthResponse {
 export interface BuildServerOptions {
   env?: AppEnv;
   repo?: IDataRepository;
+  staticWebDir?: string | null;
 }
 
 export function buildServer(options: BuildServerOptions = {}): FastifyInstance {
@@ -47,6 +49,7 @@ export function buildServer(options: BuildServerOptions = {}): FastifyInstance {
 
   const app = Fastify({
     logger: env.NODE_ENV !== 'test',
+    trustProxy: true,
   });
 
   if (prismaRepo) {
@@ -92,6 +95,14 @@ export function buildServer(options: BuildServerOptions = {}): FastifyInstance {
   const hub = attachSocketGateway(app, repo, env);
   registerCollaborationRoutes(app, repo, hub);
 
+  const resolvedStaticDir =
+    options.staticWebDir === null
+      ? null
+      : resolveStaticWebDir(options.staticWebDir ?? env.STATIC_WEB_DIR, env.NODE_ENV);
+  if (resolvedStaticDir) {
+    registerWebStaticRoutes(app, resolvedStaticDir);
+  }
+
   app.addHook('onClose', async () => {
     await hub.close();
   });
@@ -105,13 +116,17 @@ const isDirectRun =
 
 if (isDirectRun) {
   const env = loadEnv();
-  const server = buildServer({ env });
+  const staticDir = resolveStaticWebDir(env.STATIC_WEB_DIR, env.NODE_ENV);
+  const server = buildServer({ env, staticWebDir: staticDir });
 
   server
     .listen({ port: env.PORT, host: env.HOST })
     .then(() => {
       const storageMode = env.DATABASE_URL ? 'PostgreSQL (Prisma ORM)' : 'Local JSON (.data/tupleloom-api.json)';
-      server.log.info(`TupleLoom API listening on http://${env.HOST}:${env.PORT} [Storage: ${storageMode}]`);
+      const uiMode = staticDir ? `Static Web UI (${staticDir})` : 'API-only';
+      server.log.info(
+        `TupleLoom listening on http://${env.HOST}:${env.PORT} [Storage: ${storageMode} | Mode: ${uiMode}]`,
+      );
     })
     .catch((err) => {
       server.log.error(err);
