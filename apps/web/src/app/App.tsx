@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { ToastContainer } from '@/components/ui/ToastContainer';
 import { AuthModal } from '@/features/auth/AuthModal';
 import { HomeDashboard } from '@/features/dashboard/HomeDashboard';
+import { DiagramLayout } from '@/features/diagram/DiagramLayout';
+import { LandingPage } from '@/features/landing/LandingPage';
 import { SettingsModal } from '@/features/settings/SettingsModal';
 import { apiClient } from '@/services/apiClient';
 import { useAuthStore } from '@/stores/useAuthStore';
@@ -30,6 +32,7 @@ export function App() {
   );
   const hydrateProjects = useWorkspaceStore((s) => s.hydrateProjects);
   const goToDashboard = useWorkspaceStore((s) => s.goToDashboard);
+  const syncFromUrl = useWorkspaceStore((s) => s.syncFromUrl);
   const saveActiveSchema = useWorkspaceStore((s) => s.saveActiveSchema);
   const autoCheckpointIfChanged = useWorkspaceStore((s) => s.autoCheckpointIfChanged);
   const syncWithCloud = useWorkspaceStore((s) => s.syncWithCloud);
@@ -61,6 +64,28 @@ export function App() {
   );
   const lastSavedSchemaRef = useRef<typeof schema | null>(null);
   const [syncedUserId, setSyncedUserId] = useState<string | null>(null);
+  const prevUserIdRef = useRef<string | null>(null);
+  const wasAuthInitializedRef = useRef(false);
+
+  // Sync browser Back/Forward navigation between '/', '/app', and '/app?project=...'
+  useEffect(() => {
+    const onPopState = () => syncFromUrl();
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [syncFromUrl]);
+
+  // Redirect into Workspace (/app) right after actively signing in from the Landing Page
+  useEffect(() => {
+    const prevId = prevUserIdRef.current;
+    const wasInit = wasAuthInitializedRef.current;
+    prevUserIdRef.current = user?.id ?? null;
+    if (authInitialized) {
+      wasAuthInitializedRef.current = true;
+    }
+    if (wasInit && !prevId && user && activeView === 'landing') {
+      goToDashboard();
+    }
+  }, [activeView, authInitialized, goToDashboard, user]);
 
   // Hydrate multi-project IndexedDB workspace, optional Auth session, and ?share=<token> links in safe order
   useEffect(() => {
@@ -205,6 +230,17 @@ export function App() {
     const applyTheme = (mode: 'dark' | 'light') => {
       root.classList.remove('dark', 'light');
       root.classList.add(mode);
+
+      const favicon =
+        document.querySelector<HTMLLinkElement>('#tl-favicon') ??
+        document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+      if (favicon) {
+        favicon.href = mode === 'dark' ? '/favicon-dark.svg' : '/favicon-light.svg';
+      }
+      const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.content = mode === 'dark' ? '#0f1117' : '#ffffff';
+      }
     };
 
     if (general.theme === 'system') {
@@ -314,6 +350,17 @@ export function App() {
     );
   }
 
+  if (activeView === 'landing') {
+    return (
+      <>
+        <LandingPage />
+        <SettingsModal />
+        <AuthModal />
+        <ToastContainer />
+      </>
+    );
+  }
+
   if (activeView === 'dashboard') {
     return (
       <>
@@ -325,5 +372,5 @@ export function App() {
     );
   }
 
-  return <AppLayout />;
+  return schema.projectType === 'diagram' ? <DiagramLayout /> : <AppLayout />;
 }

@@ -37,6 +37,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStore } from 'zustand';
 import { computeAutoLayout } from '@/core/layout/autoLayout';
+import { convertErdToClassDiagram } from '@/features/diagram/codeToShapes';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useCollabStore } from '@/stores/useCollabStore';
 import { useEngineStore } from '@/stores/useEngineStore';
@@ -109,6 +110,7 @@ export function AppMenu({
   const user = useAuthStore((s) => s.user);
 
   const createBlankProject = useWorkspaceStore((s) => s.createBlankProject);
+  const createDiagramProject = useWorkspaceStore((s) => s.createDiagramProject);
   const syncSchema = useEngineStore((s) => s.syncSchema);
   const resetForProjectSwitch = useEngineStore((s) => s.resetForProjectSwitch);
 
@@ -255,8 +257,27 @@ export function AppMenu({
           id: 'new-duckdb',
           label: isVi ? 'Dự án DuckDB mới' : 'New DuckDB Project',
           icon: <FolderPlus className="h-3.5 w-3.5 text-amber-400" />,
-          dividerAfter: true,
           onSelect: () => handleNewProject('duckdb'),
+        },
+        {
+          id: 'erd-to-class',
+          label: isVi ? 'Tạo Class Diagram từ ERD này' : 'Convert ERD to Class Diagram',
+          icon: <LayoutGrid className="h-3.5 w-3.5 text-violet-400" />,
+          dividerAfter: true,
+          onSelect: () => {
+            const graph = convertErdToClassDiagram(schema);
+            const project = createDiagramProject(`${schema.name} — Class Diagram`, [
+              { id: 'page_1', name: 'Class Diagram', nodes: graph.nodes, edges: graph.edges },
+            ]);
+            loadSchema(project.schema);
+            useSchemaStore.temporal.getState().clear();
+            pushToast(
+              isVi
+                ? `Đã tạo Class Diagram từ ${schema.tables.length} bảng!`
+                : `Created Class Diagram from ${schema.tables.length} tables!`,
+              'success',
+            );
+          },
         },
         {
           id: 'import',

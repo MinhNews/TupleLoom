@@ -234,11 +234,17 @@ export function CommentsPanel() {
           className="w-full rounded-md border border-[var(--tl-border-strong)] bg-[var(--tl-bg)] px-2 py-1 text-[11px]"
         >
           <option value="">{t('comments.generalTarget')}</option>
-          {schema.tables.map((tb) => (
-            <option key={tb.id} value={tb.id}>
-              # {tb.name}
-            </option>
-          ))}
+          {schema.projectType === 'diagram'
+            ? (schema.diagram?.pages ?? []).map((pg) => (
+                <option key={pg.id} value={pg.id}>
+                  # {pg.name}
+                </option>
+              ))
+            : schema.tables.map((tb) => (
+                <option key={tb.id} value={tb.id}>
+                  # {tb.name}
+                </option>
+              ))}
         </select>
         <div className="flex gap-1.5">
           <input

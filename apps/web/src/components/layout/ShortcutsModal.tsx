@@ -1,24 +1,36 @@
 import { useTranslation } from 'react-i18next';
 import { Kbd } from '@/components/ui/Kbd';
 import { Modal } from '@/components/ui/Modal';
+import { useSchemaStore } from '@/stores/useSchemaStore';
 import { useUiStore } from '@/stores/useUiStore';
 
 export function ShortcutsModal() {
   const { t } = useTranslation();
   const activeModal = useUiStore((s) => s.activeModal);
   const closeModal = useUiStore((s) => s.closeModal);
+  const isDiagram = useSchemaStore((s) => s.schema.projectType === 'diagram');
 
-  const rows = [
-    { label: t('shortcuts.items.commandPalette'), keys: ['Ctrl', 'K'] },
-    { label: t('shortcuts.items.settings'), keys: ['Ctrl', ','] },
-    { label: t('shortcuts.items.undo'), keys: ['Ctrl', 'Z'] },
-    { label: t('shortcuts.items.redo'), keys: ['Ctrl', 'Shift', 'Z'] },
-    { label: t('shortcuts.items.toggleSidebar'), keys: ['Ctrl', 'B'] },
-    { label: t('shortcuts.items.toggleBottom'), keys: ['Ctrl', 'J'] },
-    { label: t('shortcuts.items.runQuery'), keys: ['Ctrl', 'Enter'] },
-    { label: t('settings.editor.autoFormat'), keys: ['Ctrl', 'S'] },
-    { label: t('shortcuts.items.shortcutsHelp'), keys: ['?'] },
-  ];
+  const rows = isDiagram
+    ? [
+        { label: t('shortcuts.items.undo'), keys: ['Ctrl', 'Z'] },
+        { label: t('shortcuts.items.redo'), keys: ['Ctrl', 'Shift', 'Z'] },
+        { label: 'Duplicate selected shapes', keys: ['Ctrl', 'D'] },
+        { label: 'Delete selected shapes / connectors', keys: ['Del'] },
+        { label: 'Multi-select shapes', keys: ['Shift', 'Click'] },
+        { label: t('shortcuts.items.settings'), keys: ['Ctrl', ','] },
+        { label: t('shortcuts.items.shortcutsHelp'), keys: ['?'] },
+      ]
+    : [
+        { label: t('shortcuts.items.commandPalette'), keys: ['Ctrl', 'K'] },
+        { label: t('shortcuts.items.settings'), keys: ['Ctrl', ','] },
+        { label: t('shortcuts.items.undo'), keys: ['Ctrl', 'Z'] },
+        { label: t('shortcuts.items.redo'), keys: ['Ctrl', 'Shift', 'Z'] },
+        { label: t('shortcuts.items.toggleSidebar'), keys: ['Ctrl', 'B'] },
+        { label: t('shortcuts.items.toggleBottom'), keys: ['Ctrl', 'J'] },
+        { label: t('shortcuts.items.runQuery'), keys: ['Ctrl', 'Enter'] },
+        { label: t('settings.editor.autoFormat'), keys: ['Ctrl', 'S'] },
+        { label: t('shortcuts.items.shortcutsHelp'), keys: ['?'] },
+      ];
 
   return (
     <Modal

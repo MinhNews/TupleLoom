@@ -6,7 +6,7 @@
   <h1><a href="https://tupleloom.id.vn" target="_blank" rel="noopener noreferrer">TupleLoom</a></h1>
 
   <p>
-    <strong>Local-First Multi-Engine SQL Studio &amp; Real-time Collaborative ERD Designer</strong>
+    <strong>Local-First Visual Diagram, ERD &amp; Multi-Engine SQL Studio</strong>
   </p>
 
   <p>
@@ -26,15 +26,25 @@
 
 ### Overview
 
-**TupleLoom** is a modern, browser-based database design and SQL studio built for developers, students, and engineering teams. It combines an **interactive visual ERD canvas**, an in-browser **WebAssembly multi-engine SQL runtime** (**PostgreSQL 16**, **SQLite**, **DuckDB**), a **smart FK-safe data seeder**, **visual query & schema diagnostics**, and **real-time multiplayer collaboration**.
+**TupleLoom** is a modern, browser-based **Visual Diagram, ERD & Multi-Engine SQL Studio** built for developers, students, and engineering teams. It combines a full **UML 2.5 & Architecture Diagram Studio** (with Mermaid, PlantUML & AI assistance), an **interactive visual ERD canvas**, an in-browser **WebAssembly multi-engine SQL runtime** (**PostgreSQL 16**, **SQLite**, **DuckDB**), a **smart FK-safe data seeder**, **visual query & schema diagnostics**, and **real-time multiplayer collaboration**.
 
-**Try it online:** <a href="https://tupleloom.id.vn" target="_blank" rel="noopener noreferrer">https://tupleloom.id.vn</a>
+**Try it online:** <a href="https://tupleloom.id.vn" target="_blank" rel="noopener noreferrer">https://tupleloom.id.vn</a> (Landing Page at `/`, direct Workspace at `/app`)
 
 TupleLoom works **100% offline in Guest Mode** directly in the browser (persisted via IndexedDB), and seamlessly upgrades to **Cloud Sync & Real-time Collaboration** when signed in with Email/Password, Google, or GitHub.
 
 ---
 
 ### Key Features
+
+- **Visual Diagram Studio (60+ Shapes, UML 2.5 Connectors, Mermaid, PlantUML & AI)**
+  - Drag-and-drop **8-group Shape Library (60+ shapes)**: *Basic, Flowchart, Activity & Swimlane, UML Class (Class, Abstract Class, Interface, Enum, Package, Object, UML Note), Use Case (Actor, System Actor, Use Case, System Boundary), Sequence (Lifeline, Actor/Boundary/Control/Entity MVC Lifelines, Activation Bar, Combined Fragment, Destruction X), State & DFD, and System Architecture (Cloud, CDN, WAF, API Gateway, Microservices, DB, Queue)*.
+  - **13 True SVG UML 2.5 Connectors** (*Inheritance, Realization, Composition, Aggregation, Dependency, `<<include>>`, `<<extend>>`, Sync, Async, Return, Note Link*) plus **Self-Messages**, **Reverse Arrow**, and **multi-page tabs** inside a single project.
+  - Full **Formatting & Alignment Toolbar** (fonts, B/I/U, light/pastel-first fill & stroke palettes, opacity, Format Painter, Bring to Front/Send to Back, multi-select Align, Lock/Unlock, Auto-Layout), **Diagram Version History & Visual Diff**, and **1-click ERD → UML Class Diagram** conversion.
+  - Built-in **Mermaid (100% offline)** & **PlantUML** code dialog (insert crisp SVG blocks editable via double-click, or convert into editable canvas shapes) plus an **AI Diagram Assistant** (Gemini / OpenAI) with follow-up editing.
+
+- **Interactive Landing Page & Mobile-Responsive Experience**
+  - Dedicated product **Landing Page (`/`)** with animated interactive demos (*System Architecture, AI Diagramming, ERD & Live SQL, Mermaid & PlantUML*), live SVG template gallery, and direct workspace routing (`/app`).
+  - Fully **Mobile-Responsive** across Landing Page, Dashboard, Diagram Studio, and ERD Studio (slide-over drawers, bottom-sheet inspectors, touch-friendly controls), with **Light Mode & English defaults** and a **dynamic Light/Dark browser tab favicon**.
 
 - **In-Browser Multi-Engine SQL Runtime (WebAssembly)**
   - Execute real **PostgreSQL 16** (`PGlite` with IndexedDB persistence), **SQLite** (`sql.js` with `.sqlite`/`.db` import & export), and **DuckDB-WASM** (fast OLAP analytics with CSV/JSON ingestion) directly in the browser—no local database installation required.
@@ -71,7 +81,7 @@ TupleLoom works **100% offline in Guest Mode** directly in the browser (persiste
 | Layer | Technologies |
 | --- | --- |
 | **Frontend** | React 19, TypeScript 5, Vite 7, Tailwind CSS v4, Zustand + Zundo, i18next |
-| **ERD & Editor** | `@xyflow/react`, `@dagrejs/dagre`, CodeMirror 6, `html-to-image`, `lucide-react` |
+| **Diagrams & Editor** | `@xyflow/react`, `@dagrejs/dagre`, `mermaid`, CodeMirror 6, `html-to-image`, `lucide-react` |
 | **In-Browser SQL** | `@electric-sql/pglite` (PostgreSQL 16), `sql.js` (SQLite), `@duckdb/duckdb-wasm`, `idb-keyval` |
 | **Backend & Realtime** | Fastify 5, Socket.io 4, Prisma ORM 6, PostgreSQL 16, Zod, JWT + OAuth2 |
 | **Testing & DevOps** | Vitest, ESLint 9, Prettier, Docker Compose, Nginx, GitHub Actions CI |
@@ -265,15 +275,25 @@ MIT
 
 ### Giới thiệu
 
-**TupleLoom** là ứng dụng thiết kế cơ sở dữ liệu (ERD) và phòng thực hành SQL chạy ngay trên trình duyệt, dành cho lập trình viên, sinh viên và đội ngũ kỹ thuật. Ứng dụng kết hợp **bảng vẽ ERD tương tác trực quan**, **bộ máy thực thi SQL đa nền tảng chạy bằng WebAssembly** (**PostgreSQL 16**, **SQLite**, **DuckDB**), **công cụ tạo dữ liệu mẫu thông minh**, **phân tích truy vấn & kiểm toán Schema**, cùng **cộng tác thời gian thực (Multiplayer)**.
+**TupleLoom** là ứng dụng thiết kế **Sơ đồ kỹ thuật (UML, Flowchart, Kiến trúc), ERD và phòng thực hành SQL đa nền tảng** chạy ngay trên trình duyệt, dành cho lập trình viên, sinh viên và đội ngũ kỹ thuật. Ứng dụng kết hợp **Diagram Studio đầy đủ chuẩn UML 2.5** (hỗ trợ Mermaid, PlantUML & AI), **bảng vẽ ERD tương tác trực quan**, **bộ máy thực thi SQL chạy bằng WebAssembly** (**PostgreSQL 16**, **SQLite**, **DuckDB**), **công cụ tạo dữ liệu mẫu thông minh**, **phân tích truy vấn & kiểm toán Schema**, cùng **cộng tác thời gian thực (Multiplayer)**.
 
-**Trải nghiệm trực tuyến:** <a href="https://tupleloom.id.vn" target="_blank" rel="noopener noreferrer">https://tupleloom.id.vn</a>
+**Trải nghiệm trực tuyến:** <a href="https://tupleloom.id.vn" target="_blank" rel="noopener noreferrer">https://tupleloom.id.vn</a> (Trang giới thiệu tại `/`, vào thẳng Workspace tại `/app`)
 
 TupleLoom hoạt động **100% offline ở chế độ Khách (Guest Mode)** lưu trực tiếp trên trình duyệt (IndexedDB), và có thể nâng cấp mượt mà lên **Đồng bộ Cloud & Cộng tác nhóm** khi đăng nhập bằng Email/Mật khẩu, Google hoặc GitHub.
 
 ---
 
 ### Tính năng nổi bật
+
+- **Diagram Studio trực quan (60+ Khối, Mũi tên chuẩn UML 2.5, Mermaid, PlantUML & AI)**
+  - **Kho khối kéo thả 8 nhóm (60+ khối)**: *Cơ bản, Flowchart, Activity & Swimlane, UML Class (Class, Abstract Class, Interface, Enum, Package, Object, Ghi chú UML), Use Case (Actor, System Actor, Use Case, System Boundary), Sequence (Lifeline, Actor/Boundary/Control/Entity MVC, Activation Bar, Combined Fragment, Dấu X kết thúc), State & DFD, và Kiến trúc hệ thống (Cloud, CDN, WAF, API Gateway, Microservices, DB, Queue)*.
+  - **13 loại đường nối chuẩn SVG UML 2.5** (*Kế thừa, Thực thi, Hợp thành, Tụ tập, Phụ thuộc, `<<include>>`, `<<extend>>`, Đồng bộ, Bất đồng bộ, Trả về, Nối ghi chú*) kèm **Self-Message**, **Đảo chiều mũi tên (Reverse)** và **đa trang (Multi-Page Tabs)** trong cùng một dự án.
+  - Đầy đủ **thanh công cụ định dạng & căn chỉnh** (phông chữ, B/I/U, bảng màu sáng/pastel, độ mờ, Format Painter, thứ tự lớp, căn chỉnh nhiều khối, khóa vị trí, tự động dàn trang), **Lịch sử phiên bản & So sánh thay đổi cho Diagram**, và chuyển đổi **1 chạm ERD → UML Class Diagram**.
+  - Hộp thoại vẽ bằng mã **Mermaid (chạy 100% offline)** & **PlantUML** (chèn trực tiếp khối SVG sửa lại bằng double-click hoặc chuyển thành khối kéo thả) kèm **Trợ lý AI Vẽ sơ đồ** (Gemini / OpenAI) hỗ trợ chat chỉnh sửa nối tiếp.
+
+- **Landing Page tương tác & Giao diện chuẩn di động (Mobile Responsive)**
+  - **Landing Page (`/`)** trực quan với demo tương tác 4 tab (*Kiến trúc hệ thống, AI Vẽ sơ đồ, ERD & SQL, Mermaid/PlantUML*), thư viện mẫu xem trước trực tiếp bằng SVG, và truy cập thẳng không gian làm việc qua `/app`.
+  - Hỗ trợ **Mobile Responsive** toàn diện cho cả Landing Page, Dashboard, Diagram Studio và ERD Studio (ngăn kéo trượt, bảng thuộc tính Bottom Sheet), mặc định **giao diện Sáng & Tiếng Anh**, cùng **Favicon trên tab trình duyệt tự đổi theo Dark/Light Mode**.
 
 - **Thực thi SQL đa Engine ngay trên trình duyệt (WebAssembly)**
   - Chạy trực tiếp **PostgreSQL 16** (`PGlite` lưu bền vững trên IndexedDB), **SQLite** (`sql.js` hỗ trợ nhập/xuất file `.sqlite`/`.db`), và **DuckDB-WASM** (phân tích dữ liệu OLAP, nạp CSV/JSON) mà không cần cài đặt Database trên máy.

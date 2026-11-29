@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "TupleLoom",
-    "tagline": "SQL & ERD Studio"
+    "tagline": "Diagram & SQL Studio"
   },
   "header": {
     "workspace": "Dự án",
@@ -154,6 +154,7 @@
     "continueGithub": "Tiếp tục với GitHub",
     "orEmail": "hoặc dùng Email",
     "displayName": "Tên hiển thị",
+    "displayNamePlaceholder": "Nhập tên hiển thị của bạn",
     "email": "Email",
     "password": "Mật khẩu",
     "submit": "Đăng nhập",
@@ -239,7 +240,7 @@
     "tabs": {
       "general": "Giao diện",
       "editor": "SQL Editor",
-      "canvas": "ERD Canvas",
+      "canvas": "Bảng vẽ (Canvas)",
       "engine": "Engine & Dữ liệu",
       "ai": "Trợ lý AI",
       "account": "Tài khoản"

@@ -535,7 +535,9 @@ function ErdCanvasInner() {
           deleteKeyCode={null}
           connectionMode={ConnectionMode.Loose}
           snapToGrid={canvasSettings.snapToGrid}
-          snapGrid={[16, 16]}
+          snapGrid={[canvasSettings.gridSize, canvasSettings.gridSize]}
+          panOnScroll={canvasSettings.mouseWheelBehavior === 'pan'}
+          zoomOnScroll={canvasSettings.mouseWheelBehavior === 'zoom'}
           defaultViewport={initialViewport ?? undefined}
           fitView={!initialViewport}
           fitViewOptions={{ padding: 0.16 }}

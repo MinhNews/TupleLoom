@@ -284,3 +284,297 @@ html.light[data-accent='violet'] {
   border-radius: 10px !important;
   overflow: hidden;
 }
+
+/* Landing Page architectural grid & 60fps interactive product demo animations */
+.tl-landing-grid {
+  background-image:
+    linear-gradient(to right, var(--tl-canvas-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--tl-canvas-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes tlGridDrift {
+  from {
+    background-position: 0px 0px;
+  }
+  to {
+    background-position: 72px 72px;
+  }
+}
+
+.tl-hero-grid-animated {
+  background-image:
+    linear-gradient(to right, var(--tl-canvas-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--tl-canvas-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+  animation: tlGridDrift 14s linear infinite;
+}
+
+@keyframes tlOrbFloatA {
+  0%, 100% {
+    transform: translate3d(-14%, -8%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18%, 12%, 0) scale(1.14);
+  }
+}
+
+@keyframes tlOrbFloatB {
+  0%, 100% {
+    transform: translate3d(12%, 8%, 0) scale(1.08);
+  }
+  50% {
+    transform: translate3d(-18%, -10%, 0) scale(0.92);
+  }
+}
+
+.tl-hero-orb-a {
+  animation: tlOrbFloatA 9s ease-in-out infinite;
+}
+
+.tl-hero-orb-b {
+  animation: tlOrbFloatB 11s ease-in-out infinite;
+}
+
+@keyframes tlFloatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.2deg);
+  }
+}
+
+@keyframes tlFloatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(11px) rotate(-1.2deg);
+  }
+}
+
+@keyframes tlBeamRight {
+  0% {
+    transform: translateX(-180px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(115vw);
+    opacity: 0;
+  }
+}
+
+@keyframes tlBeamDown {
+  0% {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(520px);
+    opacity: 0;
+  }
+}
+
+.tl-float-a {
+  animation: tlFloatSlow 5.5s ease-in-out infinite;
+}
+
+.tl-float-b {
+  animation: tlFloatReverse 6.4s ease-in-out infinite;
+}
+
+.tl-float-c {
+  animation: tlFloatSlow 7.2s ease-in-out infinite 0.8s;
+}
+
+.tl-beam-x-1 {
+  animation: tlBeamRight 7s linear infinite;
+}
+
+.tl-beam-x-2 {
+  animation: tlBeamRight 9.5s linear infinite 3.2s;
+}
+
+.tl-beam-y-1 {
+  animation: tlBeamDown 6.5s linear infinite 1.1s;
+}
+
+.tl-beam-y-2 {
+  animation: tlBeamDown 8s linear infinite 4s;
+}
+
+/* Harmonious theme-aware AI Showcase band & Final CTA card (no harsh seam in Light Mode) */
+.tl-ai-band {
+  background: linear-gradient(180deg, #0b1120 0%, #13122a 50%, #0b1120 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.light .tl-ai-band {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 50%, #f8fafc 100%);
+  border-top: 1px solid var(--tl-border);
+  border-bottom: 1px solid var(--tl-border);
+}
+
+.tl-cta-banner {
+  background: linear-gradient(135deg, #111827 0%, #1e1b4b 55%, #0f172a 100%);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+}
+
+html.light .tl-cta-banner {
+  background: linear-gradient(135deg, #eef2ff 0%, #f3e8ff 52%, #e0f2fe 100%);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+}
+
+/* Crisp inline pill badges in both Dark (:root) and Light (html.light) */
+.tl-pill-blue {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(59, 130, 246, 0.32);
+  color: #93c5fd;
+}
+html.light .tl-pill-blue {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.28);
+  color: #1d4ed8;
+}
+
+.tl-pill-emerald {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.32);
+  color: #6ee7b7;
+}
+html.light .tl-pill-emerald {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.28);
+  color: #047857;
+}
+
+.tl-pill-violet {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: rgba(139, 92, 246, 0.34);
+  color: #c4b5fd;
+}
+html.light .tl-pill-violet {
+  background: rgba(139, 92, 246, 0.1);
+  border-color: rgba(139, 92, 246, 0.28);
+  color: #6d28d9;
+}
+
+.tl-pill-amber {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.32);
+  color: #fcd34d;
+}
+html.light .tl-pill-amber {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.32);
+  color: #b45309;
+}
+
+@keyframes tlFlowDash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tl-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: tlFlowDash 1.2s linear infinite;
+}
+
+@keyframes tlCursorDriftA {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  30% {
+    transform: translate(78px, -22px);
+  }
+  65% {
+    transform: translate(42px, 34px);
+  }
+}
+
+@keyframes tlCursorDriftB {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  35% {
+    transform: translate(-64px, 28px);
+  }
+  70% {
+    transform: translate(-20px, -30px);
+  }
+}
+
+@keyframes tlCursorDriftC {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  40% {
+    transform: translate(54px, 26px);
+  }
+  75% {
+    transform: translate(-36px, 12px);
+  }
+}
+
+.tl-cursor-a {
+  animation: tlCursorDriftA 7.5s ease-in-out infinite;
+}
+
+.tl-cursor-b {
+  animation: tlCursorDriftB 8.5s ease-in-out infinite;
+}
+
+.tl-cursor-c {
+  animation: tlCursorDriftC 9.2s ease-in-out infinite;
+}
+
+@keyframes tlCaretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.tl-caret {
+  animation: tlCaretBlink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-flow-dash,
+  .tl-cursor-a,
+  .tl-cursor-b,
+  .tl-cursor-c,
+  .tl-caret,
+  .tl-hero-grid-animated,
+  .tl-hero-orb-a,
+  .tl-hero-orb-b,
+  .tl-float-a,
+  .tl-float-b,
+  .tl-float-c,
+  .tl-beam-x-1,
+  .tl-beam-x-2,
+  .tl-beam-y-1,
+  .tl-beam-y-2 {
+    animation: none;
+  }
+}

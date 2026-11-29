@@ -8,6 +8,7 @@ import { loadEnv, type AppEnv } from './config/env.js';
 import { registerAuthRoutes } from './modules/auth/authRoutes.js';
 import { registerCollaborationRoutes } from './modules/collaboration/collaborationRoutes.js';
 import { attachSocketGateway } from './modules/collaboration/socketGateway.js';
+import { registerDiagramRoutes } from './modules/diagram/diagramRoutes.js';
 import { registerProjectRoutes } from './modules/projects/projectRoutes.js';
 import { registerWebStaticRoutes, resolveStaticWebDir } from './modules/static/webStaticRoutes.js';
 import { LocalJsonRepository } from './repositories/localJsonRepository.js';
@@ -91,6 +92,7 @@ export function buildServer(options: BuildServerOptions = {}): FastifyInstance {
 
   registerAuthRoutes(app, repo, env);
   registerProjectRoutes(app, repo);
+  registerDiagramRoutes(app);
 
   const hub = attachSocketGateway(app, repo, env);
   registerCollaborationRoutes(app, repo, hub);

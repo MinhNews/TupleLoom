@@ -18,7 +18,7 @@ function detectInitialLanguage(): 'vi' | 'en' {
   } catch {
     // Fallback to default language if localStorage is unavailable
   }
-  return 'vi';
+  return 'en';
 }
 
 void i18n.use(initReactI18next).init({
@@ -26,7 +26,7 @@ void i18n.use(initReactI18next).init({
     vi: { translation: vi },
     en: { translation: en },
   },
-  lng: typeof window !== 'undefined' ? detectInitialLanguage() : 'vi',
+  lng: typeof window !== 'undefined' ? detectInitialLanguage() : 'en',
   fallbackLng: 'en',
   interpolation: {
     escapeValue: false,

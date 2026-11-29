@@ -1,5 +1,6 @@
 import type {
   CollaboratorRole,
+  DiagramPage,
   EngineType,
   SchemaModel,
   VersionSnapshot,
@@ -26,9 +27,16 @@ export interface StoredProject {
 const IDB_PROJECTS_KEY = 'tupleloom-projects-v1';
 const NAV_STATE_KEY = 'tupleloom-nav-v1';
 
-function readInitialNavState(): { activeView: 'dashboard' | 'studio'; activeProjectId: string | null } {
+export type WorkspaceView = 'landing' | 'dashboard' | 'studio';
+
+function isWorkspacePath(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  return normalized === '/app' || normalized === '/workspace';
+}
+
+function readInitialNavState(): { activeView: WorkspaceView; activeProjectId: string | null } {
   if (typeof window === 'undefined') {
-    return { activeView: 'dashboard', activeProjectId: null };
+    return { activeView: 'landing', activeProjectId: null };
   }
   const params = new URLSearchParams(window.location.search);
   if (params.get('share')) {
@@ -38,24 +46,16 @@ function readInitialNavState(): { activeView: 'dashboard' | 'studio'; activeProj
   if (urlProjectId) {
     return { activeView: 'studio', activeProjectId: urlProjectId };
   }
-  try {
-    const raw = window.localStorage.getItem(NAV_STATE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as { activeView?: string; activeProjectId?: string | null };
-      if (parsed.activeView === 'studio' && parsed.activeProjectId) {
-        return { activeView: 'studio', activeProjectId: parsed.activeProjectId };
-      }
-    }
-  } catch {
-    // Ignore storage errors
+  if (isWorkspacePath(window.location.pathname)) {
+    return { activeView: 'dashboard', activeProjectId: null };
   }
-  return { activeView: 'dashboard', activeProjectId: null };
+  return { activeView: 'landing', activeProjectId: null };
 }
 
 function saveNavState(
-  activeView: 'dashboard' | 'studio',
+  activeView: WorkspaceView,
   activeProjectId: string | null,
-  options?: { preserveShare?: boolean },
+  options?: { preserveShare?: boolean; replace?: boolean },
 ): void {
   if (typeof window === 'undefined') return;
   try {
@@ -64,25 +64,43 @@ function saveNavState(
     // Ignore storage errors
   }
   const params = new URLSearchParams(window.location.search);
+  let targetUrl: string;
+
   if (activeView === 'studio' && activeProjectId) {
-    if (!params.get('share')) {
-      params.set('project', activeProjectId);
-      const nextUrl = `${window.location.pathname}?${params.toString()}`;
-      window.history.replaceState({}, '', nextUrl);
+    if (params.get('share')) {
+      return;
     }
-  } else {
+    params.set('project', activeProjectId);
+    targetUrl = `/app?${params.toString()}`;
+  } else if (activeView === 'dashboard') {
     params.delete('project');
     if (!options?.preserveShare) {
       params.delete('share');
     }
     const qs = params.toString();
-    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-    window.history.replaceState({}, '', nextUrl);
+    targetUrl = qs ? `/app?${qs}` : '/app';
+  } else {
+    // Landing page at root '/'
+    params.delete('project');
+    if (!options?.preserveShare) {
+      params.delete('share');
+    }
+    const qs = params.toString();
+    targetUrl = qs ? `/?${qs}` : '/';
+  }
+
+  const currentUrl = `${window.location.pathname}${window.location.search}`;
+  if (currentUrl !== targetUrl) {
+    if (options?.replace) {
+      window.history.replaceState({}, '', targetUrl);
+    } else {
+      window.history.pushState({}, '', targetUrl);
+    }
   }
 }
 
 interface WorkspaceState {
-  activeView: 'dashboard' | 'studio';
+  activeView: WorkspaceView;
   activeProjectId: string | null;
   projects: StoredProject[];
   hydrated: boolean;
@@ -91,7 +109,10 @@ interface WorkspaceState {
   hydrateProjects: () => Promise<void>;
   openProject: (projectId: string) => StoredProject | undefined;
   goToDashboard: () => void;
+  goToLanding: () => void;
+  syncFromUrl: () => void;
   createBlankProject: (engine: EngineType, name?: string) => StoredProject;
+  createDiagramProject: (name?: string, initialPages?: DiagramPage[]) => StoredProject;
   createFromTemplate: (templateId: string, engine: EngineType) => StoredProject;
   createFromPrompt: (prompt: string, engine: EngineType) => StoredProject;
   saveActiveSchema: (schema: SchemaModel) => void;
@@ -194,6 +215,26 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
     saveNavState('dashboard', null);
   },
 
+  goToLanding: () => {
+    set({ activeView: 'landing', activeProjectId: null });
+    saveNavState('landing', null);
+  },
+
+  syncFromUrl: () => {
+    const next = readInitialNavState();
+    if (next.activeView === 'studio' && next.activeProjectId) {
+      const match = get().projects.find((p) => p.id === next.activeProjectId && !p.trashed);
+      if (match) {
+        useSchemaStore.getState().loadSchema(match.schema);
+        set({ activeView: 'studio', activeProjectId: match.id });
+        return;
+      }
+      set({ activeView: 'dashboard', activeProjectId: null });
+      return;
+    }
+    set({ activeView: next.activeView, activeProjectId: null });
+  },
+
   createBlankProject: (engine, name) => {
     const uniqueName = makeUniqueProjectName(name ?? 'Untitled Database', get().projects);
     const schema = createSchemaFromPrompt(uniqueName, engine);
@@ -228,6 +269,59 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
         .catch(() => {
           // Offline resilience: stays persisted locally until next sync
         });
+    }
+    return project;
+  },
+
+  createDiagramProject: (name, initialPages) => {
+    const uniqueName = makeUniqueProjectName(name ?? 'Untitled Diagram', get().projects);
+    const now = new Date().toISOString();
+    const pages: DiagramPage[] =
+      initialPages && initialPages.length > 0
+        ? initialPages
+        : [{ id: `page_${Date.now().toString(36)}`, name: 'Page 1', nodes: [], edges: [] }];
+    const schema: SchemaModel = {
+      id: `diag_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+      name: uniqueName,
+      projectType: 'diagram',
+      engine: 'postgresql',
+      tables: [],
+      relations: [],
+      groups: [],
+      notes: [],
+      diagram: {
+        activePageId: pages[0]!.id,
+        pages,
+      },
+      updatedAt: now,
+    };
+    const isSignedIn = Boolean(getApiAccessToken());
+    const project: StoredProject = {
+      id: schema.id,
+      schema,
+      snapshots: [
+        {
+          id: `snap_${Date.now().toString(36)}`,
+          projectId: schema.id,
+          label: 'Auto · v1.0',
+          schema: structuredClone(schema),
+          createdAt: now,
+        },
+      ],
+      starred: false,
+      trashed: false,
+      storageMode: isSignedIn ? 'cloud' : 'local',
+      createdAt: now,
+      updatedAt: now,
+    };
+    const next = [project, ...get().projects];
+    set({ projects: next, activeProjectId: project.id, activeView: 'studio' });
+    saveNavState('studio', project.id);
+    persistProjectsAsync(next);
+    if (isSignedIn) {
+      void apiClient
+        .createProject({ id: project.id, schema: project.schema, snapshots: project.snapshots })
+        .catch(() => {});
     }
     return project;
   },
@@ -683,16 +777,23 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
     const hasPublicShareParam =
       typeof window !== 'undefined' &&
       Boolean(new URLSearchParams(window.location.search).get('share'));
-    const activeWasCloud = !localOnly.some((p) => p.id === get().activeProjectId);
-    const nextView = activeWasCloud ? 'dashboard' : get().activeView;
-    const nextId = activeWasCloud ? null : get().activeProjectId;
+    const currentView = get().activeView;
+    const currentProjectId = get().activeProjectId;
+    const activeWasCloud =
+      currentView === 'studio' &&
+      Boolean(currentProjectId) &&
+      !localOnly.some((p) => p.id === currentProjectId);
+    const nextView = activeWasCloud ? 'dashboard' : currentView;
+    const nextId = activeWasCloud ? null : currentProjectId;
     set({
       projects: localOnly,
       activeProjectId: nextId,
       activeView: nextView,
       syncing: false,
     });
-    saveNavState(nextView, nextId, { preserveShare: hasPublicShareParam });
+    if (activeWasCloud) {
+      saveNavState(nextView, nextId, { preserveShare: hasPublicShareParam, replace: true });
+    }
     persistProjectsAsync(localOnly);
   },
 }));

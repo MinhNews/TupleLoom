@@ -12,6 +12,7 @@ export type ActiveModal =
   | 'seeder'
   | 'export'
   | 'versions'
+  | 'codeDiagram'
   | null;
 export type SettingsTab = 'general' | 'editor' | 'canvas' | 'engine' | 'ai' | 'account';
 

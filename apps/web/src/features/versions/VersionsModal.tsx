@@ -62,7 +62,9 @@ export function VersionsModal() {
     autoCheckpointIfChanged(activeProjectId, schema);
     const restored = structuredClone(selectedSnapshot.schema);
     applyFixedSchema(restored);
-    void syncSchema(restored, { dropExisting: true, seedDemo: false });
+    if (restored.projectType !== 'diagram') {
+      void syncSchema(restored, { dropExisting: true, seedDemo: false });
+    }
     closeModal();
     pushToast(t('versions.restoredToast', { label: selectedSnapshot.label }), 'info');
   };
@@ -116,7 +118,10 @@ export function VersionsModal() {
                         <span className="truncate">{snap.label}</span>
                       </div>
                       <div className="font-mono text-[10px] tabular-nums text-[var(--tl-text-subtle)]">
-                        {snap.schema.tables.length}T · {snap.schema.relations.length}FK ·{' '}
+                        {snap.schema.projectType === 'diagram'
+                          ? `${snap.schema.diagram?.pages.reduce((acc, p) => acc + p.nodes.length, 0) ?? 0} nodes · ${snap.schema.diagram?.pages.length ?? 1}p`
+                          : `${snap.schema.tables.length}T · ${snap.schema.relations.length}FK`}{' '}
+                        ·{' '}
                         {new Date(snap.createdAt).toLocaleString([], {
                           month: 'short',
                           day: 'numeric',
@@ -176,6 +181,60 @@ export function VersionsModal() {
                   </p>
                 ) : (
                   <>
+                    {diff.diagramDiff ? (
+                      <>
+                        {diff.diagramDiff.addedPages.map((pg) => (
+                          <div
+                            key={`ap-${pg}`}
+                            className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-500 dark:text-emerald-300"
+                          >
+                            + PAGE {pg}
+                          </div>
+                        ))}
+                        {diff.diagramDiff.removedPages.map((pg) => (
+                          <div
+                            key={`rp-${pg}`}
+                            className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-rose-500 dark:text-rose-300"
+                          >
+                            - PAGE {pg}
+                          </div>
+                        ))}
+                        {diff.diagramDiff.addedNodes.map((n, i) => (
+                          <div
+                            key={`an-${i}`}
+                            className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-600 dark:text-emerald-300"
+                          >
+                            + [{n.page}] {n.kind}: &quot;{n.label}&quot;
+                          </div>
+                        ))}
+                        {diff.diagramDiff.modifiedNodes.map((n, i) => (
+                          <div
+                            key={`mn-${i}`}
+                            className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-amber-600 dark:text-amber-300"
+                          >
+                            ~ [{n.page}] Modified: &quot;{n.label}&quot;
+                          </div>
+                        ))}
+                        {diff.diagramDiff.removedNodes.map((n, i) => (
+                          <div
+                            key={`rn-${i}`}
+                            className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-rose-600 dark:text-rose-300"
+                          >
+                            - [{n.page}] {n.kind}: &quot;{n.label}&quot;
+                          </div>
+                        ))}
+                        {diff.diagramDiff.addedEdgesCount > 0 && (
+                          <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-600 dark:text-emerald-300">
+                            + {diff.diagramDiff.addedEdgesCount} connector(s)
+                          </div>
+                        )}
+                        {diff.diagramDiff.removedEdgesCount > 0 && (
+                          <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-rose-600 dark:text-rose-300">
+                            - {diff.diagramDiff.removedEdgesCount} connector(s)
+                          </div>
+                        )}
+                      </>
+                    ) : null}
                     {diff.addedTables.map((tb) => (
                       <div
                         key={tb.id}

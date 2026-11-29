@@ -298,4 +298,10 @@ export const apiClient = {
       `/api/projects/${encodeURIComponent(projectId)}/comments/${encodeURIComponent(commentId)}`,
       { method: 'DELETE' },
     ),
+
+  renderPlantUml: (code: string, serverUrl?: string) =>
+    rawFetch<{ svg: string }>('/api/diagram/plantuml', {
+      method: 'POST',
+      body: JSON.stringify({ code, serverUrl: serverUrl?.trim() || undefined }),
+    }),
 };

@@ -40,18 +40,19 @@ describe('TupleLoom Web Stores (Phase 1)', () => {
 
   it('updates and resets application settings cleanly', () => {
     useSettingsStore.getState().resetSettings();
-    expect(useSettingsStore.getState().settings.general.language).toBe('vi');
+    expect(useSettingsStore.getState().settings.general.language).toBe('en');
+    expect(useSettingsStore.getState().settings.general.theme).toBe('light');
 
-    useSettingsStore.getState().updateGeneral({ language: 'en', accentColor: 'emerald' });
+    useSettingsStore.getState().updateGeneral({ language: 'vi', accentColor: 'emerald' });
     useSettingsStore.getState().updateEngine({ defaultSeedRows: 500 });
 
     const current = useSettingsStore.getState().settings;
-    expect(current.general.language).toBe('en');
+    expect(current.general.language).toBe('vi');
     expect(current.general.accentColor).toBe('emerald');
     expect(current.engine.defaultSeedRows).toBe(500);
 
     useSettingsStore.getState().resetSettings();
-    expect(useSettingsStore.getState().settings.general.language).toBe('vi');
+    expect(useSettingsStore.getState().settings.general.language).toBe('en');
     expect(useSettingsStore.getState().settings.engine.defaultSeedRows).toBe(100);
   });
 });

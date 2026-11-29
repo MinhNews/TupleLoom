@@ -2,6 +2,7 @@ import type { EngineType } from '@tupleloom/shared';
 import {
   AlertTriangle,
   ArrowRight,
+  ChevronDown,
   Clock,
   Cloud,
   Copy,
@@ -19,15 +20,15 @@ import {
   RotateCcw,
   Search,
   Settings,
+  Shapes,
   Sparkles,
   Star,
   Sun,
   Trash2,
-  Upload,
   UserCircle2,
   X,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrandLogo } from '@/components/layout/BrandLogo';
 import { Button } from '@/components/ui/Button';
@@ -47,6 +48,8 @@ import { useSettingsStore } from '@/stores/useSettingsStore';
 import { useUiStore } from '@/stores/useUiStore';
 import { useWorkspaceStore, type StoredProject } from '@/stores/useWorkspaceStore';
 import { cn } from '@/utils/cn';
+import { DIAGRAM_TEMPLATES } from '@/features/diagram/diagramTemplates';
+import { MiniDiagramPreview } from './MiniDiagramPreview';
 import { MiniErdPreview } from './MiniErdPreview';
 
 type DashboardNav = 'recents' | 'drafts' | 'templates' | 'shared' | 'starred' | 'trash';
@@ -73,7 +76,9 @@ export function HomeDashboard() {
   const { t, i18n } = useTranslation();
   const projects = useWorkspaceStore((s) => s.projects);
   const openProject = useWorkspaceStore((s) => s.openProject);
+  const goToLanding = useWorkspaceStore((s) => s.goToLanding);
   const createBlankProject = useWorkspaceStore((s) => s.createBlankProject);
+  const createDiagramProject = useWorkspaceStore((s) => s.createDiagramProject);
   const createFromTemplate = useWorkspaceStore((s) => s.createFromTemplate);
   const createFromPrompt = useWorkspaceStore((s) => s.createFromPrompt);
   const toggleStar = useWorkspaceStore((s) => s.toggleStar);
@@ -95,11 +100,31 @@ export function HomeDashboard() {
 
   const [nav, setNav] = useState<DashboardNav>('recents');
   const [search, setSearch] = useState('');
-  const [engineFilter, setEngineFilter] = useState<'all' | EngineType>('all');
+  const [typeFilter, setTypeFilter] = useState<'all' | 'database' | 'diagram'>('all');
   const [templateCategory, setTemplateCategory] = useState<'all' | TemplateCategory>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [promptText, setPromptText] = useState('');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [createMenuOpen, setCreateMenuOpen] = useState(false);
+  const createMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!createMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (createMenuRef.current && !createMenuRef.current.contains(e.target as Node)) {
+        setCreateMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCreateMenuOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [createMenuOpen]);
 
   // Inline rename & delete confirmation state
   const [renamingId, setRenamingId] = useState<string | null>(null);
@@ -124,8 +149,31 @@ export function HomeDashboard() {
   };
 
   const handleQuickCreate = (engine: EngineType) => {
+    setCreateMenuOpen(false);
     resetForProjectSwitch();
     const project = createBlankProject(engine);
+    loadSchema(project.schema);
+    useSchemaStore.temporal.getState().clear();
+    pushToast(t('dashboard.projectCreated', { name: project.schema.name }), 'success');
+  };
+
+  const handleCreateDiagram = () => {
+    setCreateMenuOpen(false);
+    resetForProjectSwitch();
+    const project = createDiagramProject();
+    loadSchema(project.schema);
+    useSchemaStore.temporal.getState().clear();
+    pushToast(t('dashboard.projectCreated', { name: project.schema.name }), 'success');
+  };
+
+  const handleUseDiagramTemplate = (tplId: string) => {
+    const tpl = DIAGRAM_TEMPLATES.find((item) => item.id === tplId);
+    if (!tpl) return;
+    resetForProjectSwitch();
+    const project = createDiagramProject(
+      lang === 'vi' ? tpl.nameVi : tpl.nameEn,
+      tpl.buildPages(),
+    );
     loadSchema(project.schema);
     useSchemaStore.temporal.getState().clear();
     pushToast(t('dashboard.projectCreated', { name: project.schema.name }), 'success');
@@ -161,8 +209,8 @@ export function HomeDashboard() {
       if (nav === 'shared') list = list.filter((p) => p.storageMode === 'cloud');
     }
 
-    if (engineFilter !== 'all') {
-      list = list.filter((p) => p.schema.engine === engineFilter);
+    if (typeFilter !== 'all') {
+      list = list.filter((p) => (p.schema.projectType ?? 'database') === typeFilter);
     }
 
     const q = search.trim().toLowerCase();
@@ -170,14 +218,18 @@ export function HomeDashboard() {
       list = list.filter(
         (p) =>
           p.schema.name.toLowerCase().includes(q) ||
-          p.schema.tables.some((tb) => tb.name.toLowerCase().includes(q)),
+          p.schema.tables.some((tb) => tb.name.toLowerCase().includes(q)) ||
+          (p.schema.diagram?.pages.some((pg) =>
+            pg.nodes.some((n) => n.label.toLowerCase().includes(q)),
+          ) ??
+            false),
       );
     }
 
     return [...list].sort(
       (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
     );
-  }, [engineFilter, nav, projects, search]);
+  }, [nav, projects, search, typeFilter]);
 
   const visibleTemplates = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -223,10 +275,18 @@ export function HomeDashboard() {
           />
           <aside className="relative z-10 flex h-full w-[82vw] max-w-[290px] flex-col border-r border-[var(--tl-border)] bg-[var(--tl-bg-elevated)] shadow-2xl select-none">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--tl-border)] px-3.5 py-3">
-              <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  goToLanding();
+                }}
+                title={lang === 'vi' ? 'Về trang giới thiệu' : 'View Landing Page'}
+                className="flex items-center gap-2 shrink-0 rounded-lg px-1 py-0.5 hover:bg-[var(--tl-bg-hover)] transition-colors cursor-pointer"
+              >
                 <BrandLogo size={24} />
                 <span className="text-sm font-semibold tracking-[-0.02em]">TupleLoom</span>
-              </div>
+              </button>
               <Button variant="ghost" size="icon" onClick={() => setMobileNavOpen(false)} aria-label="Close menu">
                 <X className="h-4 w-4" />
               </Button>
@@ -340,10 +400,15 @@ export function HomeDashboard() {
       <aside className="hidden md:flex w-60 shrink-0 flex-col border-r border-[var(--tl-border)] bg-[var(--tl-bg-elevated)] select-none">
         {/* Brand + User / Guest Account */}
         <div className="flex items-center justify-between gap-2 border-b border-[var(--tl-border)] px-3.5 py-3">
-          <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={goToLanding}
+            title={lang === 'vi' ? 'Về trang giới thiệu (/)' : 'View Landing Page (/)'}
+            className="flex items-center gap-2 shrink-0 rounded-lg px-1 py-0.5 hover:bg-[var(--tl-bg-hover)] transition-colors cursor-pointer"
+          >
             <BrandLogo size={24} />
             <span className="text-sm font-semibold tracking-[-0.02em]">TupleLoom</span>
-          </div>
+          </button>
           {user ? (
             <button
               type="button"
@@ -570,42 +635,69 @@ export function HomeDashboard() {
           </div>
         </div>
 
-        {/* Top Quick-Create Bar */}
-        <header className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b border-[var(--tl-border)] bg-[var(--tl-bg-elevated)] px-3.5 py-2.5 sm:px-6 sm:py-3 select-none">
-          <h1 className="hidden md:block text-sm font-semibold tracking-[-0.02em]">
+        {/* Top Unified Create Bar */}
+        <header className="flex items-center justify-between gap-2 sm:gap-3 border-b border-[var(--tl-border)] bg-[var(--tl-bg-elevated)] px-3.5 py-2.5 sm:px-6 sm:py-3 select-none">
+          <h1 className="text-sm font-semibold tracking-[-0.02em]">
             {navItems.find((i) => i.id === nav)?.label}
           </h1>
 
-          <div className="flex w-full md:w-auto flex-wrap items-center gap-1.5 sm:gap-2">
-            <Button variant="primary" size="sm" onClick={() => handleQuickCreate('postgresql')}>
-              <Plus className="h-3.5 w-3.5" />
-              <span>PostgreSQL</span>
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => handleQuickCreate('sqlite')}>
-              <Database className="h-3.5 w-3.5 text-emerald-400" />
-              <span>SQLite</span>
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => handleQuickCreate('duckdb')}>
-              <Database className="h-3.5 w-3.5 text-amber-400" />
-              <span>DuckDB</span>
-            </Button>
+          <div className="relative" ref={createMenuRef}>
             <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                const fresh = createBlankProject(
-                  settings.engine.defaultEngine,
-                  t('dashboard.importedProjectName'),
-                );
-                loadSchema(fresh.schema);
-                useSchemaStore.temporal.getState().clear();
-                openModal('import');
-              }}
-              title={t('dashboard.importNewTooltip')}
+              variant="primary"
+              size="md"
+              onClick={() => setCreateMenuOpen((o) => !o)}
+              className="font-semibold shadow-sm"
             >
-              <Upload className="h-3.5 w-3.5" />
-              <span>{t('dashboard.importNewBtn')}</span>
+              <Plus className="h-4 w-4" />
+              <span>{t('dashboard.newProjectBtn')}</span>
+              <ChevronDown
+                className={cn('h-3.5 w-3.5 opacity-80 transition-transform', createMenuOpen && 'rotate-180')}
+              />
             </Button>
+
+            {createMenuOpen && (
+              <div className="absolute right-0 top-full z-40 mt-2 w-[290px] sm:w-[320px] rounded-xl border border-[var(--tl-border-strong)] bg-[var(--tl-bg-elevated)] p-2 shadow-2xl space-y-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleQuickCreate(settings.engine.defaultEngine)}
+                  className="tl-pressable flex w-full items-start gap-3 rounded-lg border border-transparent p-2.5 text-left hover:border-[var(--tl-border-strong)] hover:bg-[var(--tl-bg-hover)] cursor-pointer transition-colors"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400">
+                    <Database className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[var(--tl-text)]">
+                      {t('dashboard.createMenu.databaseTitle', { defaultValue: 'Database & SQL Studio' })}
+                    </div>
+                    <div className="mt-0.5 text-[11px] leading-snug text-[var(--tl-text-muted)]">
+                      {t('dashboard.createMenu.databaseDesc', {
+                        defaultValue: 'Thiết kế ERD, chạy PostgreSQL / SQLite / DuckDB & quản lý dữ liệu',
+                      })}
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCreateDiagram}
+                  className="tl-pressable flex w-full items-start gap-3 rounded-lg border border-transparent p-2.5 text-left hover:border-[var(--tl-border-strong)] hover:bg-[var(--tl-bg-hover)] cursor-pointer transition-colors"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-500/15 text-violet-400">
+                    <Shapes className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[var(--tl-text)]">
+                      {t('dashboard.createMenu.diagramTitle', { defaultValue: 'Diagram Studio' })}
+                    </div>
+                    <div className="mt-0.5 text-[11px] leading-snug text-[var(--tl-text-muted)]">
+                      {t('dashboard.createMenu.diagramDesc', {
+                        defaultValue: 'Vẽ Flowchart, UML (Class, Use Case, Activity, Sequence), Kiến trúc, Mermaid & PlantUML',
+                      })}
+                    </div>
+                  </div>
+                </button>
+              </div>
+            )}
           </div>
         </header>
 
@@ -639,8 +731,69 @@ export function HomeDashboard() {
 
           {/* Templates Gallery View */}
           {nav === 'templates' ? (
-            <div className="space-y-4">
-              {/* Category Filter Pills */}
+            <div className="space-y-6">
+              {/* Curated Visual Diagram Templates */}
+              {templateCategory === 'all' && !search.trim() && (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[var(--tl-text)]">
+                    <Shapes className="h-4 w-4 text-violet-400" />
+                    <span>
+                      {lang === 'vi'
+                        ? `Mẫu Sơ đồ Diagram (${DIAGRAM_TEMPLATES.length})`
+                        : `Visual Diagram Templates (${DIAGRAM_TEMPLATES.length})`}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+                    {DIAGRAM_TEMPLATES.map((tpl) => {
+                      const pages = tpl.buildPages();
+                      const previewSchema = {
+                        id: tpl.id,
+                        name: tpl.nameEn,
+                        projectType: 'diagram' as const,
+                        engine: 'postgresql' as const,
+                        tables: [],
+                        relations: [],
+                        groups: [],
+                        notes: [],
+                        diagram: { activePageId: pages[0]!.id, pages },
+                        updatedAt: '',
+                      };
+                      return (
+                        <div
+                          key={tpl.id}
+                          className="tl-card-interactive flex flex-col overflow-hidden rounded-xl border border-[var(--tl-border)] bg-[var(--tl-bg-elevated)] hover:border-violet-400"
+                        >
+                          <div className="relative h-32 border-b border-[var(--tl-border)] bg-[var(--tl-bg)] tl-canvas-dots p-2">
+                            <MiniDiagramPreview schema={previewSchema} />
+                            <span className="absolute right-2 top-2 rounded-md border border-violet-500/30 bg-violet-500/15 px-1.5 py-0.5 font-mono text-[10px] text-violet-300">
+                              {tpl.badge}
+                            </span>
+                          </div>
+                          <div className="flex flex-1 flex-col p-3.5 space-y-2">
+                            <span className="text-xs font-semibold leading-snug">
+                              {lang === 'vi' ? tpl.nameVi : tpl.nameEn}
+                            </span>
+                            <p className="flex-1 text-[11px] text-[var(--tl-text-muted)] leading-relaxed">
+                              {lang === 'vi' ? tpl.descVi : tpl.descEn}
+                            </p>
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              className="w-full justify-center mt-1"
+                              onClick={() => handleUseDiagramTemplate(tpl.id)}
+                            >
+                              <Shapes className="h-3.5 w-3.5 text-violet-400" />
+                              <span>{t('dashboard.useTemplate')}</span>
+                            </Button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Category Filter Pills (Database Templates) */}
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
@@ -740,25 +893,23 @@ export function HomeDashboard() {
               {/* Filter Bar + Grid/List Toggle */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-1 rounded-lg border border-[var(--tl-border)] bg-[var(--tl-bg-panel)] p-0.5">
-                  {(['all', 'postgresql', 'sqlite', 'duckdb'] as const).map((eng) => (
+                  {(['all', 'database', 'diagram'] as const).map((kind) => (
                     <button
-                      key={eng}
+                      key={kind}
                       type="button"
-                      onClick={() => setEngineFilter(eng)}
+                      onClick={() => setTypeFilter(kind)}
                       className={cn(
                         'tl-pressable rounded-[6px] px-2.5 py-1 text-xs font-medium cursor-pointer',
-                        engineFilter === eng
+                        typeFilter === kind
                           ? 'bg-[var(--tl-bg-active)] text-[var(--tl-text)]'
                           : 'text-[var(--tl-text-muted)] hover:text-[var(--tl-text)]',
                       )}
                     >
-                      {eng === 'all'
+                      {kind === 'all'
                         ? t('dashboard.filterAll')
-                        : eng === 'postgresql'
-                          ? 'PostgreSQL'
-                          : eng === 'sqlite'
-                            ? 'SQLite'
-                            : 'DuckDB'}
+                        : kind === 'database'
+                          ? 'Database & SQL'
+                          : 'Diagram'}
                     </button>
                   ))}
                 </div>
@@ -805,11 +956,15 @@ export function HomeDashboard() {
                         size="sm"
                         onClick={() => handleQuickCreate(settings.engine.defaultEngine)}
                       >
-                        <Plus className="h-3.5 w-3.5" />
-                        <span>{t('dashboard.newProjectBtn')}</span>
+                        <Database className="h-3.5 w-3.5" />
+                        <span>Database &amp; SQL</span>
+                      </Button>
+                      <Button variant="secondary" size="sm" onClick={handleCreateDiagram}>
+                        <Shapes className="h-3.5 w-3.5 text-violet-400" />
+                        <span>Diagram</span>
                       </Button>
                       <Button
-                        variant="secondary"
+                        variant="outline"
                         size="sm"
                         onClick={() => setNav('templates')}
                       >
@@ -845,11 +1000,22 @@ export function HomeDashboard() {
                         !project.trashed && 'cursor-pointer hover:border-[var(--tl-accent)]',
                       )}
                     >
-                      {/* Mini-ERD Live Thumbnail */}
+                      {/* Live Thumbnail (ERD or Diagram) */}
                       <div className="relative h-40 border-b border-[var(--tl-border)] bg-[var(--tl-bg)] tl-canvas-dots p-2">
-                        <MiniErdPreview schema={project.schema} />
-                        <span className="absolute left-2.5 top-2.5 rounded-md border border-[var(--tl-border)] bg-[var(--tl-bg-elevated)]/90 px-2 py-0.5 font-mono text-[10px] uppercase text-[var(--tl-text-muted)]">
-                          {project.schema.engine}
+                        {project.schema.projectType === 'diagram' ? (
+                          <MiniDiagramPreview schema={project.schema} />
+                        ) : (
+                          <MiniErdPreview schema={project.schema} />
+                        )}
+                        <span
+                          className={cn(
+                            'absolute left-2.5 top-2.5 rounded-md border px-2 py-0.5 font-mono text-[10px] uppercase',
+                            project.schema.projectType === 'diagram'
+                              ? 'border-violet-500/30 bg-violet-500/15 text-violet-300'
+                              : 'border-[var(--tl-border)] bg-[var(--tl-bg-elevated)]/90 text-[var(--tl-text-muted)]',
+                          )}
+                        >
+                          {project.schema.projectType === 'diagram' ? 'diagram' : project.schema.engine}
                         </span>
                         <span
                           className={cn(
@@ -893,7 +1059,9 @@ export function HomeDashboard() {
                           )}
                           <div className="flex items-center gap-2 font-mono text-[10px] tabular-nums text-[var(--tl-text-subtle)]">
                             <span>
-                              {project.schema.tables.length}T · {project.schema.relations.length}FK
+                              {project.schema.projectType === 'diagram'
+                                ? `${project.schema.diagram?.pages.reduce((acc, p) => acc + p.nodes.length, 0) ?? 0} nodes · ${project.schema.diagram?.pages.length ?? 1}p`
+                                : `${project.schema.tables.length}T · ${project.schema.relations.length}FK`}
                             </span>
                             <span>·</span>
                             <span>{formatSmartDate(project.updatedAt, lang)}</span>
@@ -1017,17 +1185,30 @@ export function HomeDashboard() {
                       )}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <Database className="h-4 w-4 shrink-0 text-[var(--tl-accent-text)]" />
+                        {project.schema.projectType === 'diagram' ? (
+                          <Shapes className="h-4 w-4 shrink-0 text-violet-400" />
+                        ) : (
+                          <Database className="h-4 w-4 shrink-0 text-[var(--tl-accent-text)]" />
+                        )}
                         <span className="font-semibold truncate">{project.schema.name}</span>
-                        <span className="rounded bg-[var(--tl-bg-panel)] border border-[var(--tl-border)] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[var(--tl-text-muted)]">
-                          {project.schema.engine}
+                        <span
+                          className={cn(
+                            'rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase',
+                            project.schema.projectType === 'diagram'
+                              ? 'border-violet-500/30 bg-violet-500/15 text-violet-400'
+                              : 'bg-[var(--tl-bg-panel)] border-[var(--tl-border)] text-[var(--tl-text-muted)]',
+                          )}
+                        >
+                          {project.schema.projectType === 'diagram' ? 'diagram' : project.schema.engine}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0">
                         <div className="hidden sm:flex items-center gap-3 font-mono text-[11px] tabular-nums text-[var(--tl-text-subtle)]">
                           <span>
-                            {project.schema.tables.length}T · {project.schema.relations.length}FK
+                            {project.schema.projectType === 'diagram'
+                              ? `${project.schema.diagram?.pages.reduce((acc, p) => acc + p.nodes.length, 0) ?? 0} nodes · ${project.schema.diagram?.pages.length ?? 1}p`
+                              : `${project.schema.tables.length}T · ${project.schema.relations.length}FK`}
                           </span>
                           <span>{formatSmartDate(project.updatedAt, lang)}</span>
                         </div>

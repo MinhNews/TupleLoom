@@ -26,13 +26,19 @@ export type EdgeStyle = z.infer<typeof EdgeStyleSchema>;
 export const LayoutDirectionSchema = z.enum(['LR', 'TB']);
 export type LayoutDirection = z.infer<typeof LayoutDirectionSchema>;
 
+export const MouseWheelBehaviorSchema = z.enum(['zoom', 'pan']);
+export type MouseWheelBehavior = z.infer<typeof MouseWheelBehaviorSchema>;
+
+export const GridSizeSchema = z.union([z.literal(8), z.literal(16), z.literal(24)]);
+export type GridSize = z.infer<typeof GridSizeSchema>;
+
 export const AiProviderSchema = z.enum(['none', 'gemini', 'openai']);
 export type AiProvider = z.infer<typeof AiProviderSchema>;
 
 export const AppSettingsSchema = z.object({
   general: z.object({
-    language: LanguageSchema.default('vi'),
-    theme: ThemeModeSchema.default('dark'),
+    language: LanguageSchema.default('en'),
+    theme: ThemeModeSchema.default('light'),
     accentColor: AccentColorSchema.default('indigo'),
     showWelcomeTips: z.boolean().default(true),
   }),
@@ -46,7 +52,9 @@ export const AppSettingsSchema = z.object({
   }),
   canvas: z.object({
     gridStyle: CanvasGridStyleSchema.default('dots'),
+    gridSize: GridSizeSchema.default(16),
     snapToGrid: z.boolean().default(true),
+    mouseWheelBehavior: MouseWheelBehaviorSchema.default('zoom'),
     edgeStyle: EdgeStyleSchema.default('smoothstep'),
     showColumnTypes: z.boolean().default(true),
     showMinimap: z.boolean().default(true),
@@ -55,13 +63,14 @@ export const AppSettingsSchema = z.object({
   engine: z.object({
     defaultEngine: EngineTypeSchema.default('postgresql'),
     defaultSeedRows: z.number().int().min(1).max(50000).default(100),
-    fakerLocale: LanguageSchema.default('vi'),
+    fakerLocale: LanguageSchema.default('en'),
     queryTimeoutMs: z.number().int().min(1000).max(60000).default(15000),
   }),
   ai: z.object({
     provider: AiProviderSchema.default('none'),
     apiKey: z.string().default(''),
     model: z.string().default('gemini-2.5-flash'),
+    plantUmlServerUrl: z.string().default('https://www.plantuml.com/plantuml'),
   }),
 });
 export type AppSettings = z.infer<typeof AppSettingsSchema>;

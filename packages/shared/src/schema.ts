@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DiagramDocumentSchema, ProjectTypeSchema } from './diagram.js';
 
 export const EngineTypeSchema = z.enum(['postgresql', 'sqlite', 'duckdb']);
 export type EngineType = z.infer<typeof EngineTypeSchema>;
@@ -115,11 +116,13 @@ export const SchemaModelSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   description: z.string().optional(),
+  projectType: ProjectTypeSchema.optional(),
   engine: EngineTypeSchema.default('postgresql'),
   tables: z.array(TableDefSchema).default([]),
   relations: z.array(RelationDefSchema).default([]),
   groups: z.array(GroupFrameDefSchema).default([]),
   notes: z.array(StickyNoteDefSchema).default([]),
+  diagram: DiagramDocumentSchema.optional(),
   updatedAt: z.string(),
 });
 export type SchemaModel = z.infer<typeof SchemaModelSchema>;

@@ -1,5 +1,6 @@
 import type {
   ColumnDef,
+  DiagramDocument,
   EngineType,
   GroupFrameDef,
   IndexDef,
@@ -74,6 +75,9 @@ interface SchemaState {
   // Bulk Import / Replace
   replaceSchemaContent: (tables: TableDef[], relations: RelationDef[], name?: string) => void;
   mergeSchemaContent: (tables: TableDef[], relations: RelationDef[]) => void;
+
+  // Diagram Studio document mutation (participates in Undo/Redo & Cloud/Socket sync)
+  updateDiagram: (updater: (doc: DiagramDocument) => DiagramDocument) => void;
 }
 
 const touch = () => new Date().toISOString();
@@ -525,6 +529,24 @@ export const useSchemaStore = create<SchemaState>()(
               updatedAt: touch(),
             },
             selectedTableId: newTables[0]?.id ?? state.selectedTableId,
+          };
+        }),
+
+      updateDiagram: (updater) =>
+        set((state) => {
+          const fallbackPageId = 'page_1';
+          const currentDoc: DiagramDocument = state.schema.diagram ?? {
+            activePageId: fallbackPageId,
+            pages: [{ id: fallbackPageId, name: 'Page 1', nodes: [], edges: [] }],
+          };
+          const nextDoc = updater(currentDoc);
+          return {
+            schema: {
+              ...state.schema,
+              projectType: 'diagram',
+              diagram: nextDoc,
+              updatedAt: touch(),
+            },
           };
         }),
       }),

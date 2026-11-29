@@ -185,7 +185,7 @@ export function AuthModal() {
                 minLength={2}
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="Nguyễn Đức Minh"
+                placeholder={t('auth.displayNamePlaceholder', 'Enter your display name')}
                 className="w-full rounded-lg border border-[var(--tl-border-strong)] bg-[var(--tl-bg-panel)] px-3 py-2 text-xs focus:border-[var(--tl-accent)] focus:outline-none"
               />
             </div>
@@ -200,7 +200,7 @@ export function AuthModal() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@tupleloom.dev"
+              placeholder="name@example.com"
               className="w-full rounded-lg border border-[var(--tl-border-strong)] bg-[var(--tl-bg-panel)] px-3 py-2 text-xs focus:border-[var(--tl-accent)] focus:outline-none"
             />
           </div>

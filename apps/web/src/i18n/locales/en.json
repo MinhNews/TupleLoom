@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "TupleLoom",
-    "tagline": "SQL & ERD Studio"
+    "tagline": "Diagram & SQL Studio"
   },
   "header": {
     "workspace": "Project",
@@ -154,6 +154,7 @@
     "continueGithub": "Continue with GitHub",
     "orEmail": "or use Email",
     "displayName": "Display Name",
+    "displayNamePlaceholder": "Enter your display name",
     "email": "Email",
     "password": "Password",
     "submit": "Sign in",
@@ -239,7 +240,7 @@
     "tabs": {
       "general": "Appearance",
       "editor": "SQL Editor",
-      "canvas": "ERD Canvas",
+      "canvas": "Canvas",
       "engine": "Engine & Data",
       "ai": "AI Assistant",
       "account": "Account"

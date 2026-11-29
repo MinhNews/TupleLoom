@@ -4,8 +4,10 @@ import type {
   CanvasGridStyle,
   EdgeStyle,
   EngineType,
+  GridSize,
   Language,
   LayoutDirection,
+  MouseWheelBehavior,
   ThemeMode,
 } from '@tupleloom/shared';
 import {
@@ -128,7 +130,7 @@ export function SettingsModal() {
 
   const handleReset = () => {
     resetSettings();
-    void i18n.changeLanguage('vi');
+    void i18n.changeLanguage('en');
     pushToast(t('toast.settingsReset'), 'info');
   };
 
@@ -413,6 +415,58 @@ export function SettingsModal() {
               </SettingRow>
 
               <SettingRow
+                title={t('settings.canvas.gridSize', { defaultValue: 'Kích thước ô lưới' })}
+                description={t('settings.canvas.gridSizeDesc', {
+                  defaultValue: 'Khoảng cách bước nhảy khi kéo thả bám lưới trên cả ERD & Diagram.',
+                })}
+              >
+                <div className="flex rounded-lg border border-[var(--tl-border)] bg-[var(--tl-bg-panel)] p-0.5">
+                  {([8, 16, 24] as GridSize[]).map((sz) => (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => updateCanvas({ gridSize: sz })}
+                      className={cn(
+                        'tl-pressable rounded-[6px] px-2.5 py-1 font-mono text-xs font-medium cursor-pointer',
+                        settings.canvas.gridSize === sz
+                          ? 'bg-[var(--tl-accent)] text-white'
+                          : 'text-[var(--tl-text-muted)] hover:text-[var(--tl-text)]',
+                      )}
+                    >
+                      {sz}px
+                    </button>
+                  ))}
+                </div>
+              </SettingRow>
+
+              <SettingRow
+                title={t('settings.canvas.mouseWheel', { defaultValue: 'Hành vi con lăn chuột' })}
+                description={t('settings.canvas.mouseWheelDesc', {
+                  defaultValue: 'Chọn lăn chuột để phóng to/thu nhỏ (chuột rời) hoặc cuộn bảng vẽ (trackpad).',
+                })}
+              >
+                <div className="flex rounded-lg border border-[var(--tl-border)] bg-[var(--tl-bg-panel)] p-0.5">
+                  {(['zoom', 'pan'] as MouseWheelBehavior[]).map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => updateCanvas({ mouseWheelBehavior: mode })}
+                      className={cn(
+                        'tl-pressable rounded-[6px] px-2.5 py-1 text-xs font-medium cursor-pointer',
+                        settings.canvas.mouseWheelBehavior === mode
+                          ? 'bg-[var(--tl-accent)] text-white'
+                          : 'text-[var(--tl-text-muted)] hover:text-[var(--tl-text)]',
+                      )}
+                    >
+                      {mode === 'zoom'
+                        ? t('settings.canvas.wheelZoom', { defaultValue: 'Zoom' })
+                        : t('settings.canvas.wheelPan', { defaultValue: 'Cuộn trang' })}
+                    </button>
+                  ))}
+                </div>
+              </SettingRow>
+
+              <SettingRow
                 title={t('settings.canvas.showColumnTypes')}
                 description={t('settings.canvas.showColumnTypesDesc')}
               >
@@ -564,6 +618,24 @@ export function SettingsModal() {
                   </div>
                 </>
               )}
+
+              <div className="space-y-1.5 border-t border-[var(--tl-border)] pt-4">
+                <label className="block text-xs font-medium">
+                  {t('settings.ai.plantUmlServer', { defaultValue: 'Máy chủ PlantUML (tùy chọn)' })}
+                </label>
+                <p className="text-[11px] text-[var(--tl-text-muted)]">
+                  {t('settings.ai.plantUmlServerDesc', {
+                    defaultValue: 'Dùng khi vẽ sơ đồ bằng mã PlantUML. Mặc định dùng máy chủ công khai plantuml.com.',
+                  })}
+                </p>
+                <input
+                  type="url"
+                  value={settings.ai.plantUmlServerUrl}
+                  onChange={(e) => updateAi({ plantUmlServerUrl: e.target.value })}
+                  placeholder="https://www.plantuml.com/plantuml"
+                  className="w-full rounded-md border border-[var(--tl-border-strong)] bg-[var(--tl-bg-panel)] px-3 py-2 text-xs font-mono"
+                />
+              </div>
             </div>
           )}
 
