@@ -1,3 +1,4 @@
+import { SchemaModelSchema } from '@tupleloom/shared';
 import { describe, expect, it } from 'vitest';
 import { createStarterSchema } from '../src/core/templates/starterSchema';
 import {
@@ -50,12 +51,30 @@ describe('Diagram Studio Core (Mermaid/PlantUML Parser, ERD->Class & Templates)'
     expect(classGraph.nodes[0]?.attributes?.length).toBeGreaterThan(0);
   });
 
-  it('builds all curated diagram templates cleanly', () => {
-    expect(DIAGRAM_TEMPLATES.length).toBeGreaterThanOrEqual(4);
+  it('builds all curated diagram templates cleanly and passes Cloud API SchemaModelSchema validation', () => {
+    expect(DIAGRAM_TEMPLATES.length).toBeGreaterThanOrEqual(8);
     for (const tpl of DIAGRAM_TEMPLATES) {
       const pages = tpl.buildPages();
       expect(pages.length).toBeGreaterThanOrEqual(1);
       expect(pages[0]!.nodes.length).toBeGreaterThan(0);
+
+      const candidate = {
+        id: `diag_test_${tpl.id}`,
+        name: tpl.nameEn,
+        projectType: 'diagram' as const,
+        engine: 'postgresql' as const,
+        tables: [],
+        relations: [],
+        groups: [],
+        notes: [],
+        diagram: {
+          activePageId: pages[0]!.id,
+          pages,
+        },
+        updatedAt: new Date().toISOString(),
+      };
+      const parsed = SchemaModelSchema.safeParse(candidate);
+      expect(parsed.success, `Template ${tpl.id} failed schema validation`).toBe(true);
     }
   });
 });

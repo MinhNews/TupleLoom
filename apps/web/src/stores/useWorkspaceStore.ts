@@ -127,6 +127,7 @@ interface WorkspaceState {
   deleteSnapshot: (projectId: string, snapshotId: string) => void;
   syncWithCloud: () => Promise<void>;
   migrateLocalProjectsToCloud: () => Promise<number>;
+  ensureProjectOnCloud: (projectId: string) => Promise<boolean>;
   openSharedProject: (project: CloudProjectDto) => StoredProject;
   clearCloudProjectsOnLogout: () => void;
 }
@@ -752,6 +753,32 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
     set({ projects: next });
     persistProjectsAsync(next);
     return migratedCount;
+  },
+
+  ensureProjectOnCloud: async (projectId) => {
+    if (!getApiAccessToken()) return false;
+    const target = get().projects.find((p) => p.id === projectId && !p.trashed);
+    if (!target) return false;
+    try {
+      await apiClient.createProject({
+        id: target.id,
+        schema: target.schema,
+        starred: target.starred,
+        snapshots: target.snapshots,
+      });
+    } catch (err: unknown) {
+      // Ignore 409 Conflict if the project already exists on Cloud
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!/already exists|409/i.test(msg)) {
+        throw err;
+      }
+    }
+    const next = get().projects.map((p) =>
+      p.id === projectId ? { ...p, storageMode: 'cloud' as const, role: p.role ?? ('owner' as const) } : p,
+    );
+    set({ projects: next });
+    persistProjectsAsync(next);
+    return true;
   },
 
   openSharedProject: (cp) => {

@@ -34,6 +34,7 @@ export function ShareModal() {
   const activeProject = useWorkspaceStore((s) =>
     s.projects.find((p) => p.id === schema.id),
   );
+  const ensureProjectOnCloud = useWorkspaceStore((s) => s.ensureProjectOnCloud);
 
   const [shareInfo, setShareInfo] = useState<ProjectShareInfoDto | null>(null);
   const [loading, setLoading] = useState(false);
@@ -43,26 +44,39 @@ export function ShareModal() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const isCloudProject = Boolean(user && activeProject?.storageMode === 'cloud');
   const isOwner = shareInfo?.myRole === 'owner';
 
   const fetchShareInfo = useCallback(async () => {
-    if (!isCloudProject) {
+    if (!user || !activeProject) {
       setShareInfo(null);
       return;
     }
     setLoading(true);
     setErrorMsg(null);
     try {
-      const info = await apiClient.getShareInfo(schema.id);
-      setShareInfo(info);
+      if (activeProject.storageMode === 'local') {
+        await ensureProjectOnCloud(schema.id);
+      }
+      try {
+        const info = await apiClient.getShareInfo(schema.id);
+        setShareInfo(info);
+      } catch (firstErr: unknown) {
+        const msg = firstErr instanceof Error ? firstErr.message : String(firstErr);
+        if (/not found|404/i.test(msg)) {
+          await ensureProjectOnCloud(schema.id);
+          const retried = await apiClient.getShareInfo(schema.id);
+          setShareInfo(retried);
+        } else {
+          throw firstErr;
+        }
+      }
     } catch (err: unknown) {
       setShareInfo(null);
       setErrorMsg(err instanceof Error ? err.message : String(err));
     } finally {
       setLoading(false);
     }
-  }, [isCloudProject, schema.id]);
+  }, [activeProject, ensureProjectOnCloud, schema.id, user]);
 
   useEffect(() => {
     if (activeModal === 'share') {
