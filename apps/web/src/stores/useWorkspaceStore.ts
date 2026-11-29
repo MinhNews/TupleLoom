@@ -39,7 +39,7 @@ function readInitialNavState(): { activeView: WorkspaceView; activeProjectId: st
     return { activeView: 'landing', activeProjectId: null };
   }
   const params = new URLSearchParams(window.location.search);
-  if (params.get('share')) {
+  if (params.get('share') || params.get('auth_token')) {
     return { activeView: 'dashboard', activeProjectId: null };
   }
   const urlProjectId = params.get('project');

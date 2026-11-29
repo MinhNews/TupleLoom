@@ -353,7 +353,7 @@ export function registerAuthRoutes(
     }
     const session = await issueSession(user, reply);
     return reply.redirect(
-      `${env.WEB_URL}/?auth_token=${encodeURIComponent(session.accessToken)}`,
+      `${env.WEB_URL}/app?auth_token=${encodeURIComponent(session.accessToken)}`,
     );
   };
 
