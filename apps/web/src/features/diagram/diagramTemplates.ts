@@ -146,4 +146,128 @@ export const DIAGRAM_TEMPLATES: DiagramTemplateSpec[] = [
       ];
     },
   },
+  {
+    id: 'diag_sequence_oauth',
+    nameVi: 'Sequence Đăng nhập OAuth2 (MVC)',
+    nameEn: 'OAuth2 Login Sequence (MVC)',
+    descVi: 'Luồng tuần tự từ Actor Lifeline qua Boundary (Web), Control (Auth API) và Entity (DB) kèm thanh Activation.',
+    descEn: 'Sequence flow across Actor, Boundary (Web), Control (Auth API), and Entity (DB) lifelines with activation bars.',
+    badge: 'UML Sequence',
+    buildPages: () => {
+      const actor = { ...createDiagramNodeFromKind('actorLifeline', { x: 40, y: 40 }), label: 'User' };
+      const boundary = { ...createDiagramNodeFromKind('boundaryLifeline', { x: 240, y: 40 }), label: 'Web App' };
+      const control = { ...createDiagramNodeFromKind('controlLifeline', { x: 440, y: 40 }), label: 'Auth API' };
+      const entity = { ...createDiagramNodeFromKind('entityLifeline', { x: 640, y: 40 }), label: 'User DB' };
+      const actApi = { ...createDiagramNodeFromKind('activation', { x: 486, y: 150 }), size: { width: 18, height: 120 } };
+      const actDb = { ...createDiagramNodeFromKind('activation', { x: 686, y: 175 }), size: { width: 18, height: 64 } };
+      return [
+        {
+          id: 'page_1',
+          name: 'OAuth2 Sequence',
+          nodes: [actor, boundary, control, entity, actApi, actDb],
+          edges: [
+            { id: 'e1', source: actor.id, target: boundary.id, label: '1. Click Sign In', edgeType: 'straight', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#3b82f6' },
+            { id: 'e2', source: boundary.id, target: actApi.id, label: '2. POST /oauth/callback', edgeType: 'straight', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#6366f1' },
+            { id: 'e3', source: actApi.id, target: actDb.id, label: '3. Find or Create User', edgeType: 'straight', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#0ea5e9' },
+            { id: 'e4', source: actDb.id, target: actApi.id, label: '4. UserRecord', edgeType: 'straight', lineStyle: 'dashed', startArrow: 'none', endArrow: 'openArrow', stroke: '#10b981' },
+            { id: 'e5', source: actApi.id, target: boundary.id, label: '5. 200 OK (JWT)', edgeType: 'straight', lineStyle: 'dashed', startArrow: 'none', endArrow: 'openArrow', stroke: '#10b981' },
+          ],
+        },
+      ];
+    },
+  },
+  {
+    id: 'diag_activity_order',
+    nameVi: 'Activity Xử lý Đơn hàng Song song',
+    nameEn: 'Parallel Order Fulfillment Activity',
+    descVi: 'Nút khởi đầu, phân nhánh song song (Fork/Join) để trừ kho & thanh toán cùng lúc, sau đó xuất vận đơn.',
+    descEn: 'Initial node, parallel Fork/Join for payment capture & inventory lock, followed by shipping dispatch.',
+    badge: 'Activity',
+    buildPages: () => {
+      const start = createDiagramNodeFromKind('activityStart', { x: 40, y: 152 });
+      const recv = { ...createDiagramNodeFromKind('activityAction', { x: 130, y: 140 }), label: 'Receive Order' };
+      const fork = { ...createDiagramNodeFromKind('activityFork', { x: 320, y: 162 }), size: { width: 110, height: 10 } };
+      const pay = { ...createDiagramNodeFromKind('activityAction', { x: 295, y: 55 }), label: 'Charge Payment' };
+      const stock = { ...createDiagramNodeFromKind('activityAction', { x: 295, y: 235 }), label: 'Reserve Inventory' };
+      const ship = { ...createDiagramNodeFromKind('activityAction', { x: 510, y: 140 }), label: 'Dispatch Shipment' };
+      const end = createDiagramNodeFromKind('activityEnd', { x: 700, y: 150 });
+      return [
+        {
+          id: 'page_1',
+          name: 'Order Activity',
+          nodes: [start, recv, fork, pay, stock, ship, end],
+          edges: [
+            { id: 'e1', source: start.id, target: recv.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#64748b' },
+            { id: 'e2', source: recv.id, target: fork.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#3b82f6' },
+            { id: 'e3', source: fork.id, target: pay.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#10b981' },
+            { id: 'e4', source: fork.id, target: stock.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#8b5cf6' },
+            { id: 'e5', source: pay.id, target: ship.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#10b981' },
+            { id: 'e6', source: stock.id, target: ship.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#8b5cf6' },
+            { id: 'e7', source: ship.id, target: end.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#64748b' },
+          ],
+        },
+      ];
+    },
+  },
+  {
+    id: 'diag_state_order',
+    nameVi: 'Vòng đời Trạng thái Đơn hàng (State)',
+    nameEn: 'Order Lifecycle State Machine',
+    descVi: 'Biểu đồ trạng thái UML từ Draft → Pending → Paid → Shipped → Delivered và nhánh Cancelled.',
+    descEn: 'UML State Machine tracking order transitions from Draft through Paid, Shipped, Delivered, or Cancelled.',
+    badge: 'State Machine',
+    buildPages: () => {
+      const init = createDiagramNodeFromKind('activityStart', { x: 30, y: 132 });
+      const sDraft = { ...createDiagramNodeFromKind('stateNode', { x: 115, y: 112 }), label: 'Draft', attributes: ['entry / initCart()'] };
+      const sPaid = { ...createDiagramNodeFromKind('stateNode', { x: 325, y: 112 }), label: 'Paid', attributes: ['entry / issueReceipt()'] };
+      const sShipped = { ...createDiagramNodeFromKind('stateNode', { x: 535, y: 112 }), label: 'Shipped', attributes: ['do / trackCarrier()'] };
+      const sCancel = { ...createDiagramNodeFromKind('stateNode', { x: 325, y: 255 }), label: 'Cancelled', attributes: ['entry / refund()'] };
+      const done = createDiagramNodeFromKind('activityEnd', { x: 745, y: 130 });
+      return [
+        {
+          id: 'page_1',
+          name: 'Order States',
+          nodes: [init, sDraft, sPaid, sShipped, sCancel, done],
+          edges: [
+            { id: 'e1', source: init.id, target: sDraft.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#64748b' },
+            { id: 'e2', source: sDraft.id, target: sPaid.id, label: 'pay()', edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#10b981' },
+            { id: 'e3', source: sPaid.id, target: sShipped.id, label: 'dispatch()', edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#3b82f6' },
+            { id: 'e4', source: sShipped.id, target: done.id, label: 'deliver()', edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#10b981' },
+            { id: 'e5', source: sDraft.id, target: sCancel.id, label: 'cancel()', edgeType: 'smoothstep', lineStyle: 'dashed', startArrow: 'none', endArrow: 'arrow', stroke: '#f43f5e' },
+            { id: 'e6', source: sPaid.id, target: sCancel.id, label: 'refund()', edgeType: 'smoothstep', lineStyle: 'dashed', startArrow: 'none', endArrow: 'arrow', stroke: '#f43f5e' },
+          ],
+        },
+      ];
+    },
+  },
+  {
+    id: 'diag_arch_event_driven',
+    nameVi: 'Kiến trúc Microservices Hướng sự kiện',
+    nameEn: 'Event-Driven Microservices',
+    descVi: 'CDN Edge, API Gateway, cụm dịch vụ Order & Notification giao tiếp bất đồng bộ qua Kafka Queue.',
+    descEn: 'CDN Edge, API Gateway, and decoupled Order & Notification services communicating via Kafka Queue.',
+    badge: 'Architecture',
+    buildPages: () => {
+      const cdn = createDiagramNodeFromKind('archCdn', { x: 40, y: 140 });
+      const gw = createDiagramNodeFromKind('archGateway', { x: 230, y: 140 });
+      const orderSvc = { ...createDiagramNodeFromKind('archService', { x: 430, y: 60 }), label: 'Order Service' };
+      const notifSvc = { ...createDiagramNodeFromKind('archService', { x: 430, y: 225 }), label: 'Notification Svc' };
+      const kafka = { ...createDiagramNodeFromKind('archQueue', { x: 645, y: 140 }), label: 'Kafka Event Bus' };
+      const db = createDiagramNodeFromKind('archDatabase', { x: 645, y: 30 });
+      return [
+        {
+          id: 'page_1',
+          name: 'Event-Driven Arch',
+          nodes: [cdn, gw, orderSvc, notifSvc, kafka, db],
+          edges: [
+            { id: 'e1', source: cdn.id, target: gw.id, label: 'HTTPS', edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#38bdf8', animated: true },
+            { id: 'e2', source: gw.id, target: orderSvc.id, label: 'REST', edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#6366f1' },
+            { id: 'e3', source: orderSvc.id, target: db.id, label: 'Write', edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#0ea5e9' },
+            { id: 'e4', source: orderSvc.id, target: kafka.id, label: 'OrderPlaced', edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#f59e0b', animated: true },
+            { id: 'e5', source: kafka.id, target: notifSvc.id, label: 'Consume', edgeType: 'smoothstep', lineStyle: 'dashed', startArrow: 'none', endArrow: 'arrow', stroke: '#10b981', animated: true },
+          ],
+        },
+      ];
+    },
+  },
 ];

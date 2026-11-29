@@ -256,7 +256,7 @@ export function HomeDashboard() {
 
   const navItems: { id: DashboardNav; label: string; icon: React.ReactNode; count?: number }[] = [
     { id: 'recents', label: t('dashboard.nav.recents'), icon: <Clock className="h-4 w-4" />, count: activeCount },
-    { id: 'templates', label: t('dashboard.nav.templates'), icon: <LayoutTemplate className="h-4 w-4" />, count: SCHEMA_TEMPLATES.length },
+    { id: 'templates', label: t('dashboard.nav.templates'), icon: <LayoutTemplate className="h-4 w-4" />, count: SCHEMA_TEMPLATES.length + DIAGRAM_TEMPLATES.length },
     { id: 'drafts', label: t('dashboard.nav.drafts'), icon: <FolderOpen className="h-4 w-4" />, count: localDraftsCount },
     { id: 'shared', label: t('dashboard.nav.shared'), icon: <Cloud className="h-4 w-4" />, count: cloudCount },
     { id: 'starred', label: t('dashboard.nav.starred'), icon: <Star className="h-4 w-4" />, count: starredCount },
