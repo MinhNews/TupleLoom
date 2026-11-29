@@ -26,7 +26,8 @@
     "noMatches": "No matches.",
     "columnsCount": "{{count}} cols",
     "comingPhase2": "",
-    "collapse": "Collapse sidebar"
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar"
   },
   "tabs": {
     "erd": "ERD",
@@ -282,8 +283,14 @@
         "lines": "Lines",
         "none": "None"
       },
-      "snapToGrid": "Snap Tables to Grid",
-      "snapToGridDesc": "Align dragged tables neatly to a 16px grid on the ERD canvas.",
+      "snapToGrid": "Snap to Grid",
+      "snapToGridDesc": "Align dragged nodes and tables neatly to the canvas grid.",
+      "gridSize": "Grid Snap Size",
+      "gridSizeDesc": "Step distance when snapping dragged shapes and tables to the grid.",
+      "mouseWheel": "Mouse Wheel Behavior",
+      "mouseWheelDesc": "Choose whether scrolling zooms in/out (mouse) or pans the canvas (trackpad).",
+      "wheelZoom": "Zoom",
+      "wheelPan": "Pan",
       "edgeStyle": "Foreign Key Line Style",
       "edgeStyleDesc": "Shape of relationship connector lines between ERD tables.",
       "edges": {
@@ -317,7 +324,9 @@
       "providerDesc": "Optional for AI-generated sample data.",
       "apiKey": "API Key",
       "apiKeyPlaceholder": "Paste API Key...",
-      "model": "Model"
+      "model": "Model",
+      "plantUmlServer": "PlantUML Server (Optional)",
+      "plantUmlServerDesc": "Used when rendering PlantUML code diagrams. Defaults to public plantuml.com."
     },
     "account": {
       "statusTitle": "Account",
@@ -459,6 +468,12 @@
     "filterAll": "All",
     "emptyList": "No projects yet.",
     "newProjectBtn": "New Project",
+    "createMenu": {
+      "databaseTitle": "Database & SQL Studio",
+      "databaseDesc": "Design ERDs, run PostgreSQL / SQLite / DuckDB queries & manage data",
+      "diagramTitle": "Diagram Studio",
+      "diagramDesc": "Draw Flowcharts, UML (Class, Use Case, Activity, Sequence), Architecture, Mermaid & PlantUML"
+    },
     "projectCreated": "Created \"{{name}}\".",
     "projectRenamed": "Renamed to \"{{name}}\".",
     "clickToRename": "Click to rename",

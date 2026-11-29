@@ -459,6 +459,12 @@
     "filterAll": "Tất cả",
     "emptyList": "Chưa có dự án nào.",
     "newProjectBtn": "Dự án mới",
+    "createMenu": {
+      "databaseTitle": "Database & SQL Studio",
+      "databaseDesc": "Thiết kế ERD, chạy PostgreSQL / SQLite / DuckDB & quản lý dữ liệu",
+      "diagramTitle": "Diagram Studio",
+      "diagramDesc": "Vẽ Flowchart, UML (Class, Use Case, Activity, Sequence), Kiến trúc, Mermaid & PlantUML"
+    },
     "projectCreated": "Đã tạo \"{{name}}\".",
     "projectRenamed": "Đã đổi tên thành \"{{name}}\".",
     "clickToRename": "Bấm để đổi tên",
