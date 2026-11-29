@@ -1,0 +1,62 @@
+# TupleLoom — Complete Product & Feature Specification
+
+Website: https://tupleloom.id.vn
+Direct Workspace: https://tupleloom.id.vn/app
+Source Repository: https://github.com/MinhNews/TupleLoom
+Pricing: Free (no account required for local workspace; optional free Cloud Sync & Multiplayer)
+Languages: English (default) & Vietnamese (EN / VI)
+Themes: Light Mode (default), Dark Mode, System (with dynamic browser tab favicon)
+
+---
+
+## 1. Visual Diagram Studio
+
+TupleLoom includes a Lucidchart/Eraser-class visual diagramming canvas powered by React Flow (`@xyflow/react`) and Dagre auto-layout:
+
+### Shape Library (8 Groups · 60+ Shapes)
+1. **Basic (8):** Rectangle, Rounded Rectangle, Ellipse, Diamond, Triangle, Text, Sticky Note, Group Frame.
+2. **Flowchart (11):** Start/End Terminator, Process, Decision, Input/Output, Document, Multi-Document, Cylinder/DB, Subroutine, Manual Input, Delay, Off-page Connector.
+3. **Activity & Swimlane (8):** Initial Node, Activity Final, Flow Final, Action, Fork/Join Bar, Send Signal, Accept Event, Swimlane.
+4. **UML Class Diagram (7):** Class (attributes + methods), Abstract Class (`<<abstract>>`), Interface (`<<interface>>`), Enumeration (`<<enumeration>>`), Package, Object Instance, UML Note / Comment.
+5. **UML Use Case Diagram (4):** Actor (Stickman), Secondary/System Actor (`<<actor>>`), Use Case Oval, System Boundary.
+6. **UML Sequence Diagram (8):** Object Lifeline, Actor Lifeline, Boundary Lifeline (MVC), Control Lifeline (MVC), Entity Lifeline (MVC), Activation Bar, Combined Fragment (`alt`/`opt`/`loop`), Destruction Occurrence (`X`).
+7. **State Machine & DFD (4):** State Node, Composite State, DFD External Entity, DFD Data Store.
+8. **System Architecture (11):** Web Client, Mobile App, CDN, Firewall/WAF, API Gateway, Microservice, Database, Cache (Redis), Message Queue (Kafka), Object Storage (S3), Cloud VPC Boundary.
+
+### True SVG UML 2.5 Connectors (13 Presets + Self-Message)
+- Standard Arrow, Association, Inheritance / Generalization (hollow triangle), Realization / Implementation (dashed hollow triangle), Composition (filled diamond), Aggregation (hollow diamond), Dependency (dashed open arrow), `<<include>>`, `<<extend>>`, Synchronous Message, Asynchronous Message, Return Message, Note Link, plus Self-Message loop and 1-click Reverse Arrow.
+
+### Editing, Code & AI Tools
+- **Floating Formatting Toolbar:** Format Painter, Font Family (`Inter`, `JetBrains Mono`, `Fira Code`), Font Size, Bold/Italic/Underline, Text Alignment, Light/Pastel-first Fill & Stroke palettes, Opacity, Bring to Front / Send to Back, Multi-select Alignment, Lock/Unlock, Duplicate, Delete.
+- **Multi-Page Support:** Create, rename, switch, and delete multiple pages inside a single diagram project.
+- **Mermaid (100% Offline) & PlantUML:** Live preview code dialog; insert double-click-editable SVG blocks or convert code directly into editable drag-and-drop shapes.
+- **AI Diagram Assistant (BYOK):** Connect your own Gemini or OpenAI API key in Settings to generate editable diagrams or Mermaid SVGs from natural language prompts with multi-turn follow-up editing.
+- **1-Click ERD → UML Class Bridge:** Convert any Database ERD into an editable UML Class Diagram automatically.
+- **Full-Bounds Export:** Export crisp 2x HD PNG or Vector SVG regardless of zoom level.
+
+---
+
+## 2. Interactive ERD & Multi-Engine SQL Studio
+
+### In-Browser WebAssembly SQL Engines (No Installation Needed)
+- **PostgreSQL 16 (`@electric-sql/pglite`):** Full Postgres SQL execution with IndexedDB persistence.
+- **SQLite (`sql.js`):** Real SQLite execution with `.sqlite`/`.db` binary import & export.
+- **DuckDB-WASM:** Fast in-browser OLAP analytics with CSV & JSON ingestion.
+
+### Database Design & Developer Tools
+- **Visual ERD Canvas:** Drag-and-drop tables, crow's-foot foreign key relationships, Domain Frames, Sticky Notes, Auto-Layout (`dagre`), Undo/Redo (`zundo`).
+- **SQL Playground (CodeMirror 6):** Dialect-aware syntax highlighting, schema-aware autocomplete, SQL formatting, multi-statement execution, Saved Queries, Query History, and Visual `EXPLAIN` Analyzer with 1-click `CREATE INDEX` suggestions.
+- **Editable Data Explorer & Smart Seeder:** Browse and edit rows inline (including composite PKs), export CSV/JSON, and generate 10–10,000+ FK-safe realistic rows via `@faker-js/faker` in topological order.
+- **3-Tier Schema Guard & Linter:** Detects missing primary keys, FK type mismatches, N-N relationships (with 1-click Junction Table quick fix), unindexed FKs, and runs real WASM dry-run DDL checks.
+- **Multi-Target Code Exporters:** PostgreSQL, MySQL 8, SQL Server (T-SQL), SQLite, Prisma, Drizzle ORM, TypeScript interfaces, DBML, and full SQL Data Dumps.
+
+---
+
+## 3. Collaboration, Versioning & Templates
+
+- **Real-Time Multiplayer (Socket.io):** Live presence avatars, smooth multiplayer cursors, synchronized canvas updates, shareable public links (`/?share=<token>`), email invites, and RBAC (`Owner`, `Editor`, `Viewer`).
+- **Contextual Comments:** Pin comments directly to specific Diagram pages or Database tables.
+- **Version History & Visual Diff:** Automatic checkpoints + manual snapshots with detailed structural diffs for both Diagrams (pages, nodes, connectors) and Databases (tables, columns, foreign keys) + 1-click restore.
+- **34+ Curated Templates:**
+  - **8 Visual Diagram Templates:** User Login Flowchart, E-Commerce Use Case, Order Management UML Class, Fullstack Cloud Architecture, OAuth2 Login Sequence (MVC), Parallel Order Fulfillment Activity, Order Lifecycle State Machine, Event-Driven Microservices.
+  - **26 Relational Database ERD Templates:** E-Commerce, Multi-Tenant SaaS, University Management, Dental Clinic, Hospital, Fintech Wallet, Logistics, Hotel Booking, Social Media, IoT Smart Home, and more.

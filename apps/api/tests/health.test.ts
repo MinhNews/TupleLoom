@@ -54,4 +54,36 @@ describe('@tupleloom/api health & unified static hosting', () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('injects per-route SEO meta tags for specialized landing URLs and serves llms.txt', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tupleloom-seo-dist-'));
+    try {
+      fs.writeFileSync(
+        path.join(tmpDir, 'index.html'),
+        '<!doctype html><head><title>TupleLoom</title><meta name="description" content="Default" /><link rel="canonical" href="https://tupleloom.id.vn/" /><meta property="og:title" content="TupleLoom" /><meta property="og:description" content="Default" /><meta property="og:url" content="https://tupleloom.id.vn/" /><meta name="twitter:title" content="TupleLoom" /><meta name="twitter:description" content="Default" /></head><body><div id="root"></div></body>',
+      );
+      fs.writeFileSync(path.join(tmpDir, 'llms.txt'), '# TupleLoom\nVisual Diagram & SQL Studio');
+
+      const app = buildServer({ staticWebDir: tmpDir });
+
+      const umlRes = await app.inject({ method: 'GET', url: '/uml-diagram' });
+      expect(umlRes.statusCode).toBe(200);
+      expect(umlRes.body).toContain('Free Online UML 2.5 Diagram Studio');
+      expect(umlRes.body).toContain('href="https://tupleloom.id.vn/uml-diagram"');
+
+      const sqlRes = await app.inject({ method: 'GET', url: '/erd-sql' });
+      expect(sqlRes.statusCode).toBe(200);
+      expect(sqlRes.body).toContain('PostgreSQL, SQLite, DuckDB');
+      expect(sqlRes.body).toContain('href="https://tupleloom.id.vn/erd-sql"');
+
+      const llmsRes = await app.inject({ method: 'GET', url: '/llms.txt' });
+      expect(llmsRes.statusCode).toBe(200);
+      expect(llmsRes.headers['content-type']).toContain('text/plain');
+      expect(llmsRes.body).toContain('# TupleLoom');
+
+      await app.close();
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });

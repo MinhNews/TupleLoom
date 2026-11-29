@@ -41,22 +41,104 @@
     />
     <meta name="twitter:image" content="https://tupleloom.id.vn/og-cover.png" />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Structured Data (JSON-LD @graph: WebSite + SoftwareApplication + FAQPage) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "TupleLoom",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web Browser",
-        "url": "https://tupleloom.id.vn/",
-        "image": "https://tupleloom.id.vn/og-cover.png",
-        "description": "Local-first visual diagram studio (Flowchart, UML Class/Use Case/Activity/Sequence, System Architecture, Mermaid & PlantUML) and multi-engine WebAssembly SQL studio (PostgreSQL 16, SQLite, DuckDB) with real-time collaboration.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://tupleloom.id.vn/#website",
+            "name": "TupleLoom",
+            "url": "https://tupleloom.id.vn/",
+            "inLanguage": ["en", "vi"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://tupleloom.id.vn/#app",
+            "name": "TupleLoom",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web Browser",
+            "url": "https://tupleloom.id.vn/",
+            "image": "https://tupleloom.id.vn/og-cover.png",
+            "screenshot": "https://tupleloom.id.vn/og-cover.png",
+            "inLanguage": ["en", "vi"],
+            "description": "Free browser-native visual diagram studio (UML 2.5 Class, Sequence, Use Case, Activity, State, Flowchart, System Architecture, Mermaid, PlantUML & AI) and multi-engine WebAssembly SQL studio (PostgreSQL 16, SQLite, DuckDB) with real-time multiplayer collaboration.",
+            "featureList": [
+              "60+ UML 2.5, Flowchart, Activity, State Machine, DFD & Cloud Architecture shapes",
+              "13 true SVG UML 2.5 connectors (Inheritance, Realization, Composition, Aggregation, Dependency, include, extend, Sync, Async, Return, Self-Message)",
+              "Multi-page diagram projects with full formatting toolbar, Format Painter & auto-layout",
+              "Offline Mermaid.js & PlantUML diagram-as-code editor with conversion to editable shapes",
+              "AI Diagram Assistant supporting Gemini & OpenAI API keys with follow-up prompt editing",
+              "1-click conversion from Database ERD to editable UML Class Diagram",
+              "Interactive Entity-Relationship Diagram (ERD) designer with crow's-foot foreign keys",
+              "Real in-browser WebAssembly PostgreSQL 16 (PGlite), SQLite & DuckDB SQL execution",
+              "Visual EXPLAIN query analyzer, Smart Faker data seeder & 3-tier Schema Guard linter",
+              "Multi-target code export (PostgreSQL, MySQL, SQL Server, SQLite, Prisma, Drizzle, TypeScript, DBML) & 2x PNG/SVG image export",
+              "Real-time multiplayer cursors, contextual comments, public share links & automatic version history with visual diff",
+              "34+ curated UML, System Architecture & Database ERD templates"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://tupleloom.id.vn/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What types of diagrams can I create with TupleLoom?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "TupleLoom supports UML 2.5 (Class, Abstract Class, Interface, Enum, Use Case, Sequence with MVC Lifelines, Activity & Swimlanes, State Machines), Flowcharts, Data Flow Diagrams (DFD), Cloud & System Architecture, Entity-Relationship Diagrams (ERD), as well as Mermaid and PlantUML diagram-as-code."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I run real SQL queries in TupleLoom without installing a database?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. TupleLoom runs real PostgreSQL 16 (PGlite), SQLite (sql.js), and DuckDB engines directly inside your browser via WebAssembly—complete with sample data generation, editable table explorer, visual EXPLAIN plans, and SQL migration exports."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does AI diagram generation work in TupleLoom?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Connect your own Gemini or OpenAI API key in Settings and describe your architecture or workflow in English or Vietnamese. TupleLoom generates editable drag-and-drop shapes or Mermaid diagrams and supports multi-turn follow-up edits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does TupleLoom support Mermaid and PlantUML?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Mermaid renders 100% offline directly in your browser and PlantUML renders live previews. You can insert diagrams as double-click-editable SVG blocks or convert them into native editable canvas shapes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can my team collaborate in real time and track version history?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Sign in with Email, Google, or GitHub to sync projects to the Cloud, invite collaborators as Editors or Viewers, share public links, see live multiplayer cursors, pin contextual comments, and inspect visual diffs across automatic version snapshots."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is TupleLoom free to use and does it require an account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "TupleLoom is completely free. You can start designing diagrams and running SQL queries immediately without creating an account (saved locally in IndexedDB), or sign in anytime for Cloud Sync and team collaboration."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
 
@@ -71,13 +153,30 @@
   <body class="bg-[var(--tl-bg)] text-[var(--tl-text)] antialiased selection:bg-[var(--tl-accent-soft)] selection:text-[var(--tl-accent-text)]">
     <div id="root"></div>
     <noscript>
-      <main style="max-width: 720px; margin: 40px auto; padding: 24px; font-family: sans-serif; color: #e5e7eb;">
-        <h1>TupleLoom — Multi-Engine SQL &amp; Collaborative ERD Studio</h1>
-        <p>
-          Design database schemas visually, run real PostgreSQL 16, SQLite, and DuckDB SQL directly in your browser via WebAssembly,
-          generate realistic test data, lint schemas, export DDL/ORM code, and collaborate in real time.
-        </p>
-        <p>Please enable JavaScript to launch the TupleLoom Studio.</p>
+      <main style="max-width: 820px; margin: 40px auto; padding: 24px; font-family: Inter, sans-serif; color: #0f172a; line-height: 1.6;">
+        <header>
+          <h1>TupleLoom — Visual Diagram, ERD &amp; Live SQL Studio</h1>
+          <p>
+            Free browser-based engineering studio for designing UML 2.5, Flowcharts, System Architecture, Mermaid &amp; PlantUML diagrams,
+            building Entity-Relationship Diagrams (ERD), and running real PostgreSQL 16, SQLite, and DuckDB SQL queries in WebAssembly.
+          </p>
+        </header>
+        <section>
+          <h2>Core Capabilities</h2>
+          <ul>
+            <li><strong>UML 2.5 &amp; Diagram Studio:</strong> 60+ shapes across 8 groups (Class, Abstract, Interface, Sequence MVC Lifelines, Use Case, Activity, State Machine, Cloud Architecture) and 13 true SVG UML connectors.</li>
+            <li><strong>In-Browser Multi-Engine SQL:</strong> Execute real PostgreSQL 16 (PGlite), SQLite, and DuckDB queries with Faker sample data, editable Data Explorer, Schema Guard linter, and multi-target DDL/ORM exporters (Prisma, Drizzle, TypeScript, DBML).</li>
+            <li><strong>AI Diagramming &amp; Diagram-as-Code:</strong> Generate editable diagrams with Gemini/OpenAI prompts, edit Mermaid offline or PlantUML live, and convert ERDs to UML Class Diagrams in 1 click.</li>
+            <li><strong>Real-Time Collaboration &amp; Versioning:</strong> Live multiplayer cursors, page/table comments, shareable links, automatic version history with visual diff, and 34+ curated templates.</li>
+          </ul>
+        </section>
+        <nav>
+          <a href="https://tupleloom.id.vn/app">Open Workspace</a> ·
+          <a href="https://tupleloom.id.vn/uml-diagram">UML 2.5 Diagram Studio</a> ·
+          <a href="https://tupleloom.id.vn/erd-sql">ERD &amp; Live SQL Playground</a> ·
+          <a href="https://tupleloom.id.vn/mermaid-plantuml">Mermaid &amp; PlantUML Editor</a> ·
+          <a href="https://tupleloom.id.vn/templates">34+ Templates</a>
+        </nav>
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

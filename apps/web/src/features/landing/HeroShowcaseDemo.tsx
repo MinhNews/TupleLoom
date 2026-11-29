@@ -4,7 +4,7 @@ import { cn } from '@/utils/cn';
 import { DemoMediaFrame } from './DemoMediaFrame';
 import type { LandingLang } from './landingCopy';
 
-type ShowcaseTab = 'architecture' | 'ai' | 'sql' | 'code';
+export type ShowcaseTab = 'architecture' | 'ai' | 'sql' | 'code';
 
 const TABS: {
   id: ShowcaseTab;
@@ -26,11 +26,12 @@ const AI_PROMPTS = {
 
 interface HeroShowcaseDemoProps {
   lang: LandingLang;
+  initialTab?: ShowcaseTab;
 }
 
-export function HeroShowcaseDemo({ lang }: HeroShowcaseDemoProps) {
-  const [activeTab, setActiveTab] = useState<ShowcaseTab>('architecture');
-  const [autoCycle, setAutoCycle] = useState(true);
+export function HeroShowcaseDemo({ lang, initialTab }: HeroShowcaseDemoProps) {
+  const [activeTab, setActiveTab] = useState<ShowcaseTab>(initialTab ?? 'architecture');
+  const [autoCycle, setAutoCycle] = useState(!initialTab);
   const [aiTick, setAiTick] = useState(0);
 
   // Auto-cycle tabs every 7.5s until the user manually selects one

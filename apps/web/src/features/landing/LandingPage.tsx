@@ -2,17 +2,19 @@ import type { SchemaModel } from '@tupleloom/shared';
 import {
   ArrowRight,
   Check,
+  ChevronDown,
   Code2,
   Cpu,
   Database,
   GitBranch,
+  HelpCircle,
   Layers,
   MessageSquare,
   Sparkles,
   Users,
   Workflow,
 } from 'lucide-react';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { BrandLogo } from '@/components/layout/BrandLogo';
 import { Button } from '@/components/ui/Button';
 import { SCHEMA_TEMPLATES } from '@/core/templates/templates';
@@ -24,7 +26,7 @@ import { useSchemaStore } from '@/stores/useSchemaStore';
 import { useSettingsStore } from '@/stores/useSettingsStore';
 import { useWorkspaceStore } from '@/stores/useWorkspaceStore';
 import { HeroAnimatedBackdrop } from './HeroAnimatedBackdrop';
-import { HeroShowcaseDemo } from './HeroShowcaseDemo';
+import { HeroShowcaseDemo, type ShowcaseTab } from './HeroShowcaseDemo';
 import {
   AiDarkShowcaseDemo,
   BentoBridgeDemo,
@@ -69,6 +71,26 @@ export function LandingPage() {
   const rawLang = useSettingsStore((s) => s.settings.general.language);
   const lang: LandingLang = rawLang === 'vi' ? 'vi' : 'en';
   const copy = LANDING_COPY[lang];
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+
+  const initialPath =
+    typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/';
+  const initialTab: ShowcaseTab | undefined =
+    initialPath === '/erd-sql'
+      ? 'sql'
+      : initialPath === '/mermaid-plantuml'
+        ? 'code'
+        : initialPath === '/uml-diagram'
+          ? 'architecture'
+          : undefined;
+
+  useEffect(() => {
+    if (initialPath === '/templates') {
+      window.setTimeout(() => {
+        document.getElementById('templates')?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+  }, [initialPath]);
 
   const user = useAuthStore((s) => s.user);
   const goToDashboard = useWorkspaceStore((s) => s.goToDashboard);
@@ -187,7 +209,7 @@ export function LandingPage() {
           </div>
 
           {/* Interactive 4-Tab Hero Product Showcase */}
-          <HeroShowcaseDemo lang={lang} />
+          <HeroShowcaseDemo lang={lang} initialTab={initialTab} />
         </div>
       </section>
 
@@ -488,7 +510,55 @@ export function LandingPage() {
       </section>
 
       {/* =====================================================================
-          SECTION 8: FINAL CTA BANNER & CLEAN FOOTER
+          SECTION 8: FAQ ACCORDION (Matches FAQPage JSON-LD for Google Rich Snippets)
+         ===================================================================== */}
+      <section id="faq" className="py-16 sm:py-20 border-b border-[var(--tl-border)]">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--tl-border-strong)] bg-[var(--tl-bg-panel)] px-3 py-1 text-xs font-semibold text-[var(--tl-accent-text)]">
+              <HelpCircle className="h-3.5 w-3.5" />
+              {copy.faq.eyebrow}
+            </span>
+            <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-[-0.03em]">
+              {copy.faq.title}
+            </h2>
+          </div>
+
+          <div className="space-y-2.5">
+            {copy.faq.items.map((item, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <div
+                  key={item.q}
+                  className="rounded-xl border border-[var(--tl-border)] bg-[var(--tl-bg-elevated)] overflow-hidden transition-colors hover:border-[var(--tl-border-strong)]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[var(--tl-text)] cursor-pointer"
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-[var(--tl-text-muted)] transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 text-xs sm:text-sm leading-relaxed text-[var(--tl-text-muted)]">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 9: FINAL CTA BANNER & CLEAN FOOTER
          ===================================================================== */}
       <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -526,10 +596,16 @@ export function LandingPage() {
             <span className="hidden md:inline text-[var(--tl-text-subtle)]">· {copy.footer.tagline}</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <a href="#features" className="hover:text-[var(--tl-text)] transition-colors">
-              {copy.nav.features}
+            <a href="/uml-diagram" className="hover:text-[var(--tl-text)] transition-colors">
+              UML 2.5
             </a>
-            <a href="#templates" className="hover:text-[var(--tl-text)] transition-colors">
+            <a href="/erd-sql" className="hover:text-[var(--tl-text)] transition-colors">
+              ERD &amp; SQL
+            </a>
+            <a href="/mermaid-plantuml" className="hover:text-[var(--tl-text)] transition-colors">
+              Mermaid / PlantUML
+            </a>
+            <a href="/templates" className="hover:text-[var(--tl-text)] transition-colors">
               {copy.nav.templates}
             </a>
             <a

@@ -1,0 +1,20 @@
+# TupleLoom
+
+> Visual Diagram Studio (UML 2.5, Flowchart, Architecture, Mermaid, PlantUML & AI), Collaborative ERD Designer, and In-Browser Multi-Engine SQL Studio (PostgreSQL 16, SQLite, DuckDB).
+
+TupleLoom is a free, browser-native engineering workspace running at https://tupleloom.id.vn. It works 100% offline in Guest Mode (IndexedDB) and supports optional Cloud Sync & real-time WebSocket multiplayer collaboration when signed in via Email, Google, or GitHub.
+
+## Primary Pages
+
+- [Landing Page](https://tupleloom.id.vn/): Product overview, interactive 4-tab live showcase, template gallery, and FAQ.
+- [Workspace / App](https://tupleloom.id.vn/app): Project dashboard for creating and managing Diagram Studio and Database & SQL Studio projects.
+- [UML 2.5 Diagram Studio](https://tupleloom.id.vn/uml-diagram): 60+ shapes across 8 groups (Class, Abstract Class, Interface, Sequence MVC Lifelines, Use Case, Activity, State, Cloud Architecture) and 13 true SVG UML connectors.
+- [ERD & Live SQL Playground](https://tupleloom.id.vn/erd-sql): Visual Entity-Relationship Diagram editor paired with real in-browser WebAssembly PostgreSQL 16 (PGlite), SQLite (sql.js), and DuckDB engines.
+- [Mermaid & PlantUML Editor](https://tupleloom.id.vn/mermaid-plantuml): Offline Mermaid.js and PlantUML diagram-as-code editor with SVG insertion and 1-click conversion to editable canvas shapes.
+- [Template Gallery](https://tupleloom.id.vn/templates): 34+ ready-to-use templates (8 UML/Architecture diagrams + 26 relational database schemas).
+
+## Detailed Documentation
+
+- [Full Feature Specification](https://tupleloom.id.vn/llms-full.txt): Complete catalog of shapes, connectors, SQL engines, AI diagramming, exports, and collaboration capabilities.
+- [Sitemap](https://tupleloom.id.vn/sitemap.xml): Canonical list of indexed URLs.
+- [GitHub Repository](https://github.com/MinhNews/TupleLoom): Open-source monorepo (React 19, TypeScript, Vite, Fastify, Socket.io, Prisma).

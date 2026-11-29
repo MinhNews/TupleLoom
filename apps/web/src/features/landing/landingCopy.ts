@@ -67,6 +67,36 @@ export const LANDING_COPY = {
       useBtn: 'Use Template',
       viewAll: 'Explore all templates in Workspace',
     },
+    faq: {
+      eyebrow: 'Frequently Asked Questions',
+      title: 'Everything you need to know',
+      items: [
+        {
+          q: 'What types of diagrams can I create with TupleLoom?',
+          a: 'TupleLoom supports UML 2.5 (Class, Abstract Class, Interface, Enum, Use Case, Sequence with MVC Lifelines, Activity & Swimlanes, State Machines), Flowcharts, Data Flow Diagrams (DFD), Cloud & System Architecture, Entity-Relationship Diagrams (ERD), as well as Mermaid and PlantUML.',
+        },
+        {
+          q: 'Can I run real SQL queries without installing a database?',
+          a: 'Yes. TupleLoom runs real PostgreSQL 16, SQLite, and DuckDB engines directly inside your browser—complete with sample data generation, editable table explorer, visual EXPLAIN plans, and SQL migration exports.',
+        },
+        {
+          q: 'How does AI diagram generation work?',
+          a: 'Connect your Gemini or OpenAI API key in Settings and describe your architecture or workflow in English or Vietnamese. TupleLoom generates editable drag-and-drop shapes or Mermaid diagrams and supports multi-turn follow-up edits.',
+        },
+        {
+          q: 'Does TupleLoom support Mermaid and PlantUML?',
+          a: 'Yes. Mermaid renders 100% offline directly in your browser and PlantUML renders live previews. You can insert diagrams as double-click-editable SVG blocks or convert them into native editable canvas shapes.',
+        },
+        {
+          q: 'Can my team collaborate in real time and track version history?',
+          a: 'Yes. Sign in with Email, Google, or GitHub to sync projects to the Cloud, invite collaborators as Editors or Viewers, share public links, see live multiplayer cursors, pin contextual comments, and inspect visual diffs across automatic version snapshots.',
+        },
+        {
+          q: 'Is TupleLoom free to use and does it require an account?',
+          a: 'TupleLoom is completely free. You can start designing diagrams and running SQL queries immediately without creating an account, or sign in anytime for Cloud Sync and team collaboration.',
+        },
+      ],
+    },
     finalCta: {
       title: 'Ready to map your next system?',
       subtitle: 'Start drawing UML, Flowcharts, Architecture diagrams, or running live SQL queries in seconds.',
@@ -144,6 +174,36 @@ export const LANDING_COPY = {
       subtitle: 'Bấm vào bất kỳ mẫu nào bên dưới để mở thẳng vào TupleLoom Studio và tùy chỉnh ngay.',
       useBtn: 'Dùng mẫu này',
       viewAll: 'Xem toàn bộ mẫu trong Workspace',
+    },
+    faq: {
+      eyebrow: 'Câu hỏi thường gặp',
+      title: 'Giải đáp nhanh về TupleLoom',
+      items: [
+        {
+          q: 'TupleLoom hỗ trợ vẽ những loại sơ đồ nào?',
+          a: 'TupleLoom hỗ trợ đầy đủ UML 2.5 (Class, Abstract, Interface, Enum, Use Case, Sequence MVC, Activity & Swimlane, State Machine), Flowchart, DFD, Kiến trúc hệ thống Cloud, sơ đồ ERD, cũng như vẽ bằng mã Mermaid và PlantUML.',
+        },
+        {
+          q: 'Có thể chạy thử câu lệnh SQL thật mà không cần cài Database không?',
+          a: 'Có. TupleLoom tích hợp sẵn 3 bộ máy PostgreSQL 16, SQLite và DuckDB chạy trực tiếp trên trình duyệt — kèm tự sinh dữ liệu mẫu, chỉnh sửa dữ liệu bảng, phân tích EXPLAIN và xuất mã DDL/ORM.',
+        },
+        {
+          q: 'Tính năng vẽ sơ đồ bằng AI hoạt động như thế nào?',
+          a: 'Bạn chỉ cần kết nối API Key Gemini hoặc OpenAI trong Cài đặt rồi mô tả hệ thống bằng tiếng Việt hoặc tiếng Anh. AI sẽ sinh sơ đồ kéo thả chỉnh sửa được hoặc mã Mermaid và hỗ trợ chat chỉnh sửa nối tiếp.',
+        },
+        {
+          q: 'Web có hỗ trợ Mermaid và PlantUML không?',
+          a: 'Có. Mermaid chạy 100% offline ngay trên trình duyệt và PlantUML xem trước trực tiếp. Bạn có thể chèn khối SVG sửa lại bằng double-click hoặc chuyển hẳn thành các khối kéo thả tự do.',
+        },
+        {
+          q: 'Nhóm nhiều người có thể cộng tác trực tiếp và xem lịch sử phiên bản không?',
+          a: 'Có. Khi đăng nhập bằng Email, Google hoặc GitHub, bạn có thể mời thành viên (Editor/Viewer), chia sẻ link công khai, thấy con trỏ cộng tác trực tiếp, bình luận theo trang/bảng và khôi phục lịch sử phiên bản kèm so sánh thay đổi.',
+        },
+        {
+          q: 'TupleLoom có mất phí hay bắt buộc tạo tài khoản không?',
+          a: 'TupleLoom hoàn toàn miễn phí. Bạn có thể vào vẽ sơ đồ và chạy SQL ngay lập tức mà không cần đăng ký, hoặc đăng nhập bất cứ lúc nào để đồng bộ Cloud và làm việc nhóm.',
+        },
+      ],
     },
     finalCta: {
       title: 'Sẵn sàng thiết kế hệ thống tiếp theo của bạn?',
