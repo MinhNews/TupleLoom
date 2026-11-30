@@ -143,6 +143,14 @@
     </script>
 
     <link id="tl-favicon" rel="icon" type="image/svg+xml" href="/favicon-light.svg" />
+    <script>
+      document.documentElement.classList.add('tl-js');
+    </script>
+    <style>
+      .tl-js #tl-ssr-shell {
+        display: none;
+      }
+    </style>
     <!-- Google tag (gtag.js) - Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PC1GKPC090"></script>
     <script>
@@ -162,8 +170,8 @@
   </head>
   <body class="bg-[var(--tl-bg)] text-[var(--tl-text)] antialiased selection:bg-[var(--tl-accent-soft)] selection:text-[var(--tl-accent-text)]">
     <div id="root">
-      <!-- Static semantic SSR shell for search engines & AI web readers (instantly replaced when React mounts) -->
-      <main style="max-width: 880px; margin: 48px auto; padding: 24px; font-family: Inter, -apple-system, sans-serif; color: #0f172a; line-height: 1.65;">
+      <!-- Static semantic SSR shell for search engines & AI web readers (hidden immediately on JS browsers; replaced when React mounts) -->
+      <main id="tl-ssr-shell" style="max-width: 880px; margin: 48px auto; padding: 24px; font-family: Inter, -apple-system, sans-serif; color: #0f172a; line-height: 1.65;">
         <header>
           <h1>TupleLoom — Visual Diagram, ERD &amp; Live SQL Studio</h1>
           <p>
