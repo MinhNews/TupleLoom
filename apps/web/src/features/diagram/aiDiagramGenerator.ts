@@ -35,10 +35,31 @@ function stripCodeFences(raw: string): string {
   return (fenced ? fenced[1]! : trimmed).trim();
 }
 
+function sanitizeMermaidOutput(raw: string): string {
+  let code = stripCodeFences(raw)
+    .replace(/[→⇒➔➜]/g, '-->')
+    .replace(/[←⇐]/g, '<--');
+
+  // Fix common hallucinated diagram headers that Mermaid.js does not support
+  if (/^\s*(activityDiagram|usecaseDiagram|componentDiagram|deploymentDiagram)\b/i.test(code)) {
+    code = code.replace(
+      /^\s*(activityDiagram|usecaseDiagram|componentDiagram|deploymentDiagram)\b[^\n]*/i,
+      'flowchart TD',
+    );
+  }
+  return code.trim();
+}
+
 function buildSystemPrompt(mode: 'shapes' | 'mermaid', language: 'vi' | 'en'): string {
   if (mode === 'mermaid') {
-    return `You are a diagram architect. Return ONLY valid Mermaid diagram code (no markdown fences, no explanations).
-Use clean labels in ${language === 'vi' ? 'Vietnamese' : 'English'}. Support flowchart, sequenceDiagram, classDiagram, stateDiagram-v2, erDiagram, gantt, or mindmap depending on the request.`;
+    return `You are a Mermaid v11 diagram expert. Return ONLY valid Mermaid code (no markdown fences, no explanations).
+STRICT RULES:
+1. The FIRST line MUST be one of these exact valid Mermaid keywords: "flowchart TD", "flowchart LR", "sequenceDiagram", "classDiagram", "stateDiagram-v2", "erDiagram", "gantt", or "mindmap".
+2. NEVER invent unsupported headers like "activityDiagram", "usecaseDiagram", or "componentDiagram". For Activity Diagrams, Use Case Diagrams, or vertical workflows, ALWAYS use "flowchart TD" (top-down) or "stateDiagram-v2".
+3. ALWAYS use ASCII arrows ("-->", "-.->", "->>", "-->>"). NEVER use Unicode arrows like "→".
+4. ALWAYS wrap node labels in double quotes when they contain spaces, punctuation, slashes, or Vietnamese characters, e.g. A(["Bắt đầu"]) --> B["Xem giỏ hàng / Thanh toán"] --> C{"Đã đăng nhập?"}.
+5. Use simple short ASCII node IDs (A, B, C, Start, Pay, End).
+Use clean labels in ${language === 'vi' ? 'Vietnamese' : 'English'}.`;
   }
 
   return `You are a software & system diagram architect. Return ONLY a valid JSON object (no markdown fences, no prose) with this exact shape:
@@ -118,7 +139,7 @@ async function callLlm(
 
 export async function generateDiagramWithAi(req: AiDiagramRequest): Promise<AiDiagramResult> {
   const existingSummary =
-    req.currentPage.nodes.length > 0
+    req.mode === 'shapes' && req.currentPage.nodes.length > 0
       ? `\n\nCurrent canvas has ${req.currentPage.nodes.length} nodes: ${req.currentPage.nodes
           .slice(0, 20)
           .map((n) => `${n.id}(${n.kind}: "${n.label}")`)
@@ -136,14 +157,15 @@ export async function generateDiagramWithAi(req: AiDiagramRequest): Promise<AiDi
   const cleaned = stripCodeFences(rawText);
 
   if (req.mode === 'mermaid') {
-    if (!cleaned) throw new Error('AI returned empty Mermaid code.');
+    const mermaidCode = sanitizeMermaidOutput(rawText);
+    if (!mermaidCode) throw new Error('AI returned empty Mermaid code.');
     return {
       mode: 'mermaid',
       summary:
         req.language === 'vi'
           ? 'Đã tạo sơ đồ Mermaid và chèn lên bảng vẽ.'
           : 'Generated Mermaid diagram and placed it on canvas.',
-      mermaidCode: cleaned,
+      mermaidCode,
     };
   }
 
