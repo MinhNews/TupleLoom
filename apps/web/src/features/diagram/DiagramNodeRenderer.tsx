@@ -584,8 +584,28 @@ export function DiagramNodeRenderer({ data, selected }: NodeProps) {
           </div>
         );
 
-      case 'frame':
       case 'swimlane':
+        return (
+          <div
+            className="flex h-full w-full flex-col overflow-hidden"
+            style={{
+              backgroundColor: fill,
+              border: `${Math.max(1, strokeWidth)}px ${borderStyle} ${stroke}88`,
+            }}
+          >
+            <div
+              className="flex h-11 shrink-0 items-center justify-center border-b px-3 text-center"
+              style={{
+                borderColor: `${stroke}88`,
+                backgroundColor: `${stroke}22`,
+              }}
+            >
+              {renderEditableText('text-xs font-semibold tracking-tight text-center')}
+            </div>
+          </div>
+        );
+
+      case 'frame':
       case 'systemBoundary':
       case 'umlPackage':
       case 'compositeState':

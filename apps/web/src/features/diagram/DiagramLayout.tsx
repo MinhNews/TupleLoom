@@ -881,6 +881,32 @@ function DiagramWorkspaceInner() {
             setSelectedNodeIds([]);
           }}
           onOpenCodeEditor={handleOpenCodeEditor}
+          onAddAdjacentLane={(lane) => {
+            const lanePalette = [
+              { stroke: '#8b5cf6', fill: 'rgba(139, 92, 246, 0.05)' },
+              { stroke: '#3b82f6', fill: 'rgba(59, 130, 246, 0.05)' },
+              { stroke: '#10b981', fill: 'rgba(16, 185, 129, 0.05)' },
+              { stroke: '#f59e0b', fill: 'rgba(245, 158, 11, 0.05)' },
+              { stroke: '#ec4899', fill: 'rgba(236, 72, 153, 0.05)' },
+            ];
+            const existingLanes = activePage.nodes.filter((n) => n.kind === 'swimlane');
+            const colorPick = lanePalette[existingLanes.length % lanePalette.length]!;
+            const nextLane = createDiagramNodeFromKind('swimlane', {
+              x: lane.position.x + lane.size.width,
+              y: lane.position.y,
+            });
+            nextLane.label = lang === 'vi' ? `Vai trò ${existingLanes.length + 1}` : `Role ${existingLanes.length + 1}`;
+            nextLane.size = { ...lane.size };
+            nextLane.zIndex = lane.zIndex ?? -10;
+            nextLane.style = {
+              ...(nextLane.style ?? {}),
+              stroke: colorPick.stroke,
+              fill: colorPick.fill,
+            };
+            mutateActivePage((page) => ({ ...page, nodes: [...page.nodes, nextLane] }));
+            setSelectedNodeIds([nextLane.id]);
+            setSelectedEdgeId(null);
+          }}
           onUpdateEdge={(edgeId, patch) =>
             mutateActivePage((page) => ({
               ...page,

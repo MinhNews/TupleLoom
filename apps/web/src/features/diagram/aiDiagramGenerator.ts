@@ -71,6 +71,7 @@ Use clean labels in ${language === 'vi' ? 'Vietnamese' : 'English'}.`;
       "kind": "terminator|process|decision|io|document|cylinder|activityStart|activityEnd|activityAction|umlClass|umlInterface|umlEnum|actor|useCase|systemBoundary|archWeb|archMobile|archGateway|archService|archDatabase|archCache|archQueue|archStorage|archCloud|roundedRect|stickyNote",
       "label": "Short title",
       "subtitle": "Optional short subtitle",
+      "lane": "Optional swimlane role name (e.g. Customer, System, Warehouse) when drawing an activity/swimlane diagram",
       "attributes": ["optional UML class fields"],
       "methods": ["optional UML class methods"]
     }
@@ -176,6 +177,7 @@ export async function generateDiagramWithAi(req: AiDiagramRequest): Promise<AiDi
       kind?: string;
       label?: string;
       subtitle?: string;
+      lane?: string;
       attributes?: string[];
       methods?: string[];
     }[];
@@ -187,17 +189,27 @@ export async function generateDiagramWithAi(req: AiDiagramRequest): Promise<AiDi
   }
 
   const idMap = new Map<string, string>();
-  const builtNodes: DiagramNodeDef[] = parsed.nodes.map((raw, idx) => {
-    const kind: DiagramShapeKind =
-      raw.kind && VALID_KINDS.has(raw.kind) ? (raw.kind as DiagramShapeKind) : 'process';
-    const node = createDiagramNodeFromKind(kind, { x: 100 + idx * 40, y: 100 });
-    node.label = raw.label?.trim() || `Node ${idx + 1}`;
-    if (raw.subtitle) node.subtitle = raw.subtitle;
-    if (Array.isArray(raw.attributes)) node.attributes = raw.attributes;
-    if (Array.isArray(raw.methods)) node.methods = raw.methods;
-    if (raw.id) idMap.set(raw.id, node.id);
-    return node;
-  });
+  const laneByNodeId = new Map<string, string>();
+  const laneOrder: string[] = [];
+
+  const builtNodes: DiagramNodeDef[] = parsed.nodes
+    .filter((raw) => raw.kind !== 'swimlane')
+    .map((raw, idx) => {
+      const kind: DiagramShapeKind =
+        raw.kind && VALID_KINDS.has(raw.kind) ? (raw.kind as DiagramShapeKind) : 'process';
+      const node = createDiagramNodeFromKind(kind, { x: 100 + idx * 40, y: 100 });
+      node.label = raw.label?.trim() || `Node ${idx + 1}`;
+      if (raw.subtitle) node.subtitle = raw.subtitle;
+      if (Array.isArray(raw.attributes)) node.attributes = raw.attributes;
+      if (Array.isArray(raw.methods)) node.methods = raw.methods;
+      if (raw.id) idMap.set(raw.id, node.id);
+      const laneName = raw.lane?.trim();
+      if (laneName) {
+        laneByNodeId.set(node.id, laneName);
+        if (!laneOrder.includes(laneName)) laneOrder.push(laneName);
+      }
+      return node;
+    });
 
   const builtEdges: DiagramEdgeDef[] = (parsed.edges ?? [])
     .map((e, idx): DiagramEdgeDef | null => {
@@ -211,13 +223,70 @@ export async function generateDiagramWithAi(req: AiDiagramRequest): Promise<AiDi
         label: e.label || undefined,
         edgeType: 'smoothstep',
         lineStyle: e.dashed ? 'dashed' : 'solid',
-        stroke: '#818cf8',
+        stroke: '#64748b',
         strokeWidth: 2,
         startArrow: 'none',
         endArrow: 'arrow',
       };
     })
     .filter((e): e is DiagramEdgeDef => e !== null);
+
+  // If AI assigned swimlane roles, create flush vertical swimlane columns and lay out nodes top-to-bottom per lane
+  if (laneOrder.length >= 2) {
+    const lanePalette = [
+      { stroke: '#8b5cf6', fill: 'rgba(139, 92, 246, 0.05)' },
+      { stroke: '#3b82f6', fill: 'rgba(59, 130, 246, 0.05)' },
+      { stroke: '#10b981', fill: 'rgba(16, 185, 129, 0.05)' },
+      { stroke: '#f59e0b', fill: 'rgba(245, 158, 11, 0.05)' },
+      { stroke: '#ec4899', fill: 'rgba(236, 72, 153, 0.05)' },
+    ];
+    const laneWidth = 250;
+    const startX = 60;
+    const startY = 40;
+    const rowStepY = 96;
+
+    const positionedContent: DiagramNodeDef[] = builtNodes.map((n, stepIdx) => {
+      const laneName = laneByNodeId.get(n.id) ?? laneOrder[0]!;
+      const laneIdx = Math.max(0, laneOrder.indexOf(laneName));
+      const laneCenterX = startX + laneIdx * laneWidth + laneWidth / 2;
+      return {
+        ...n,
+        position: {
+          x: Math.round(laneCenterX - n.size.width / 2),
+          y: startY + 64 + stepIdx * rowStepY,
+        },
+      };
+    });
+
+    const totalHeight = Math.max(460, 120 + builtNodes.length * rowStepY);
+    const laneNodes: DiagramNodeDef[] = laneOrder.map((laneName, idx) => {
+      const col = lanePalette[idx % lanePalette.length]!;
+      const lane = createDiagramNodeFromKind('swimlane', {
+        x: startX + idx * laneWidth,
+        y: startY,
+      });
+      lane.label = laneName;
+      lane.size = { width: laneWidth, height: totalHeight };
+      lane.zIndex = -10;
+      lane.style = {
+        ...(lane.style ?? {}),
+        stroke: col.stroke,
+        fill: col.fill,
+      };
+      return lane;
+    });
+
+    return {
+      mode: 'shapes',
+      summary:
+        parsed.summary ||
+        (req.language === 'vi'
+          ? `Đã tạo ${laneNodes.length} làn Swimlane cùng ${positionedContent.length} bước xử lý.`
+          : `Generated ${laneNodes.length} Swimlanes with ${positionedContent.length} steps.`),
+      nodes: [...laneNodes, ...positionedContent],
+      edges: builtEdges,
+    };
+  }
 
   // Auto-layout generated shapes cleanly with dagre
   const g = new dagre.graphlib.Graph();

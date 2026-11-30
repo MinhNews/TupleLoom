@@ -270,4 +270,120 @@ export const DIAGRAM_TEMPLATES: DiagramTemplateSpec[] = [
       ];
     },
   },
+  {
+    id: 'diag_activity_swimlane_order',
+    nameVi: 'Activity 3 Làn (Customer · System · Warehouse)',
+    nameEn: '3-Lane Swimlane Order Activity',
+    descVi: 'Biểu đồ hoạt động chia 3 làn vai trò dọc: Khách hàng, Hệ thống đơn hàng và Kho vận.',
+    descEn: 'Vertical 3-lane Swimlane Activity Diagram across Customer, Order System, and Warehouse.',
+    badge: 'Swimlane',
+    buildPages: () => {
+      const laneW = 240;
+      const laneH = 680;
+      const laneCustomer = {
+        ...createDiagramNodeFromKind('swimlane', { x: 40, y: 30 }),
+        label: 'Customer',
+        size: { width: laneW, height: laneH },
+        zIndex: -10,
+        style: { fill: 'rgba(139, 92, 246, 0.05)', stroke: '#8b5cf6', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+      const laneSystem = {
+        ...createDiagramNodeFromKind('swimlane', { x: 40 + laneW, y: 30 }),
+        label: 'Order System',
+        size: { width: laneW, height: laneH },
+        zIndex: -10,
+        style: { fill: 'rgba(59, 130, 246, 0.05)', stroke: '#3b82f6', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+      const laneWarehouse = {
+        ...createDiagramNodeFromKind('swimlane', { x: 40 + laneW * 2, y: 30 }),
+        label: 'Warehouse',
+        size: { width: laneW, height: laneH },
+        zIndex: -10,
+        style: { fill: 'rgba(16, 185, 129, 0.05)', stroke: '#10b981', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+
+      const nStart = createDiagramNodeFromKind('activityStart', { x: 146, y: 95 });
+      const nPlace = {
+        ...createDiagramNodeFromKind('activityAction', { x: 82, y: 155 }),
+        label: 'Place Order',
+        style: { fill: '#8b5cf6', stroke: '#7c3aed', textColor: '#ffffff', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+      const nRecv = {
+        ...createDiagramNodeFromKind('activityAction', { x: 322, y: 215 }),
+        label: 'Receive Order',
+        style: { fill: '#3b82f6', stroke: '#2563eb', textColor: '#ffffff', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+      const nPay = {
+        ...createDiagramNodeFromKind('activityAction', { x: 322, y: 295 }),
+        label: 'Process Payment',
+        style: { fill: '#3b82f6', stroke: '#2563eb', textColor: '#ffffff', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+      const nCheck = {
+        ...createDiagramNodeFromKind('decision', { x: 332, y: 375 }),
+        label: 'Paid?',
+        style: { fill: '#f59e0b', stroke: '#d97706', textColor: '#ffffff', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+      const nFail = {
+        ...createDiagramNodeFromKind('activityAction', { x: 82, y: 388 }),
+        label: 'Notify Failure',
+        style: { fill: '#8b5cf6', stroke: '#7c3aed', textColor: '#ffffff', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+      const nConfirm = {
+        ...createDiagramNodeFromKind('activityAction', { x: 322, y: 495 }),
+        label: 'Confirm Order',
+        style: { fill: '#3b82f6', stroke: '#2563eb', textColor: '#ffffff', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+      const nPack = {
+        ...createDiagramNodeFromKind('activityAction', { x: 562, y: 495 }),
+        label: 'Pack Order',
+        style: { fill: '#10b981', stroke: '#059669', textColor: '#ffffff', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+      const nShip = {
+        ...createDiagramNodeFromKind('activityAction', { x: 562, y: 575 }),
+        label: 'Ship Order',
+        style: { fill: '#10b981', stroke: '#059669', textColor: '#ffffff', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+      const nReceive = {
+        ...createDiagramNodeFromKind('activityAction', { x: 82, y: 575 }),
+        label: 'Receive Delivery',
+        style: { fill: '#8b5cf6', stroke: '#7c3aed', textColor: '#ffffff', strokeWidth: 1.5, strokeStyle: 'solid' as const, opacity: 1 },
+      };
+      const nEnd = createDiagramNodeFromKind('activityEnd', { x: 145, y: 650 });
+
+      return [
+        {
+          id: 'page_1',
+          name: 'Order Swimlanes',
+          nodes: [
+            laneCustomer,
+            laneSystem,
+            laneWarehouse,
+            nStart,
+            nPlace,
+            nRecv,
+            nPay,
+            nCheck,
+            nFail,
+            nConfirm,
+            nPack,
+            nShip,
+            nReceive,
+            nEnd,
+          ],
+          edges: [
+            { id: 'e1', source: nStart.id, target: nPlace.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#64748b' },
+            { id: 'e2', source: nPlace.id, target: nRecv.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#64748b' },
+            { id: 'e3', source: nRecv.id, target: nPay.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#64748b' },
+            { id: 'e4', source: nPay.id, target: nCheck.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#64748b' },
+            { id: 'e5', source: nCheck.id, target: nFail.id, label: 'No', edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#f43f5e' },
+            { id: 'e6', source: nCheck.id, target: nConfirm.id, label: 'Yes', edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#10b981' },
+            { id: 'e7', source: nConfirm.id, target: nPack.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#64748b' },
+            { id: 'e8', source: nPack.id, target: nShip.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#64748b' },
+            { id: 'e9', source: nShip.id, target: nReceive.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#64748b' },
+            { id: 'e10', source: nReceive.id, target: nEnd.id, edgeType: 'smoothstep', lineStyle: 'solid', startArrow: 'none', endArrow: 'arrow', stroke: '#64748b' },
+          ],
+        },
+      ];
+    },
+  },
 ];

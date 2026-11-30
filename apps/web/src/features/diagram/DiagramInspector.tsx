@@ -65,6 +65,7 @@ interface DiagramInspectorProps {
   onUpdateNodeStyle: (nodeId: string, patch: Partial<DiagramNodeStyle>) => void;
   onDeleteNode: (nodeId: string) => void;
   onOpenCodeEditor: (nodeId: string) => void;
+  onAddAdjacentLane?: (laneNode: DiagramNodeDef) => void;
   onUpdateEdge: (edgeId: string, patch: Partial<DiagramEdgeDef>) => void;
   onReverseEdge: (edgeId: string) => void;
   onDeleteEdge: (edgeId: string) => void;
@@ -79,6 +80,7 @@ export function DiagramInspector({
   onUpdateNodeStyle,
   onDeleteNode,
   onOpenCodeEditor,
+  onAddAdjacentLane,
   onUpdateEdge,
   onReverseEdge,
   onDeleteEdge,
@@ -166,6 +168,20 @@ export function DiagramInspector({
                 <Code2 className="h-3.5 w-3.5" />
                 <span>
                   {lang === 'vi' ? 'Mở trình sửa mã Mermaid / PlantUML' : 'Edit Mermaid / PlantUML Code'}
+                </span>
+              </Button>
+            )}
+
+            {selectedNode.kind === 'swimlane' && onAddAdjacentLane && !isReadOnly && (
+              <Button
+                variant="secondary"
+                size="sm"
+                className="w-full justify-center"
+                onClick={() => onAddAdjacentLane(selectedNode)}
+              >
+                <Plus className="h-3.5 w-3.5 text-[var(--tl-accent-text)]" />
+                <span>
+                  {lang === 'vi' ? 'Thêm cột làn kế bên' : 'Add Adjacent Lane'}
                 </span>
               </Button>
             )}

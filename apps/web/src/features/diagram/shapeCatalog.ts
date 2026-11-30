@@ -495,9 +495,9 @@ export const SHAPE_CATALOG: ShapeCatalogItem[] = [
     labelVi: 'Làn vai trò (Swimlane)',
     labelEn: 'Swimlane',
     defaultLabel: 'Customer',
-    defaultSize: { width: 260, height: 420 },
-    defaultFill: 'rgba(148, 163, 184, 0.06)',
-    defaultStroke: '#64748b',
+    defaultSize: { width: 250, height: 520 },
+    defaultFill: 'rgba(139, 92, 246, 0.05)',
+    defaultStroke: '#8b5cf6',
     defaultZIndex: -10,
   },
 
