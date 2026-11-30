@@ -161,34 +161,55 @@
     />
   </head>
   <body class="bg-[var(--tl-bg)] text-[var(--tl-text)] antialiased selection:bg-[var(--tl-accent-soft)] selection:text-[var(--tl-accent-text)]">
-    <div id="root"></div>
-    <noscript>
-      <main style="max-width: 820px; margin: 40px auto; padding: 24px; font-family: Inter, sans-serif; color: #0f172a; line-height: 1.6;">
+    <div id="root">
+      <!-- Static semantic SSR shell for search engines & AI web readers (instantly replaced when React mounts) -->
+      <main style="max-width: 880px; margin: 48px auto; padding: 24px; font-family: Inter, -apple-system, sans-serif; color: #0f172a; line-height: 1.65;">
         <header>
           <h1>TupleLoom — Visual Diagram, ERD &amp; Live SQL Studio</h1>
           <p>
-            Free browser-based engineering studio for designing UML 2.5, Flowcharts, System Architecture, Mermaid &amp; PlantUML diagrams,
-            building Entity-Relationship Diagrams (ERD), and running real PostgreSQL 16, SQLite, and DuckDB SQL queries in WebAssembly.
+            TupleLoom (https://tupleloom.id.vn) is a free, browser-native workspace for designing technical diagrams (UML 2.5, Flowcharts, System Architecture, Mermaid &amp; PlantUML), modeling relational databases (ERD), running real PostgreSQL, SQLite &amp; DuckDB SQL queries, generating diagrams with AI, and collaborating in real time.
           </p>
         </header>
+
         <section>
-          <h2>Core Capabilities</h2>
+          <h2>1. Visual Diagram Studio (UML 2.5, Flowcharts &amp; Architecture)</h2>
           <ul>
-            <li><strong>UML 2.5 &amp; Diagram Studio:</strong> 60+ shapes across 8 groups (Class, Abstract, Interface, Sequence MVC Lifelines, Use Case, Activity, State Machine, Cloud Architecture) and 13 true SVG UML connectors.</li>
-            <li><strong>In-Browser Multi-Engine SQL:</strong> Execute real PostgreSQL 16 (PGlite), SQLite, and DuckDB queries with Faker sample data, editable Data Explorer, Schema Guard linter, and multi-target DDL/ORM exporters (Prisma, Drizzle, TypeScript, DBML).</li>
-            <li><strong>AI Diagramming &amp; Diagram-as-Code:</strong> Generate editable diagrams with Gemini/OpenAI prompts, edit Mermaid offline or PlantUML live, and convert ERDs to UML Class Diagrams in 1 click.</li>
-            <li><strong>Real-Time Collaboration &amp; Versioning:</strong> Live multiplayer cursors, page/table comments, shareable links, automatic version history with visual diff, and 34+ curated templates.</li>
+            <li><strong>60+ Standard Shapes across 8 Groups:</strong> Basic, Flowchart, Activity &amp; Swimlanes, UML Class (Class, Abstract Class, Interface, Enum, Package, Object, UML Note), UML Use Case (Actor, System Actor, Use Case, System Boundary), UML Sequence (Lifeline, Actor/Boundary/Control/Entity MVC Lifelines, Activation Bar, Combined Fragment, Destruction X), State Machine &amp; DFD, and Cloud System Architecture (Web, Mobile, CDN, WAF, API Gateway, Microservices, Database, Redis Cache, Kafka Queue, S3 Storage, Cloud VPC).</li>
+            <li><strong>13 Standard UML 2.5 Connectors:</strong> Inheritance, Realization, Composition, Aggregation, Dependency, &lt;&lt;include&gt;&gt;, &lt;&lt;extend&gt;&gt;, Synchronous, Asynchronous, Return, Note Link, Self-Message loop, and 1-click Reverse Arrow.</li>
+            <li><strong>Complete Editing Tools:</strong> Multi-page tabs inside one project, floating formatting bar (fonts, colors, opacity, Format Painter, layer order, multi-select alignment, lock/unlock), automatic layout, and crisp 2x PNG / SVG export.</li>
+            <li><strong>Mermaid &amp; PlantUML Editor:</strong> Live preview for offline Mermaid.js and PlantUML, insert double-click-editable SVG blocks, or convert code directly into editable drag-and-drop shapes.</li>
+            <li><strong>AI Diagram Assistant:</strong> Connect your Gemini or OpenAI API key in Settings to generate editable diagrams or Mermaid code from English or Vietnamese prompts with follow-up editing.</li>
           </ul>
         </section>
+
+        <section>
+          <h2>2. Interactive ERD Designer &amp; Live SQL Playground</h2>
+          <ul>
+            <li><strong>In-Browser Multi-Engine SQL:</strong> Run real PostgreSQL 16, SQLite, and DuckDB queries directly in the browser with zero installation.</li>
+            <li><strong>ERD Modeling &amp; 1-Click Bridge:</strong> Drag-and-drop tables, crow's-foot foreign key relations, Domain Frames, Sticky Notes, and 1-click ERD to UML Class Diagram conversion.</li>
+            <li><strong>Data Explorer, Smart Seeder &amp; Schema Diagnostics:</strong> Generate realistic Vietnamese/English sample data, edit cells inline, analyze EXPLAIN plans with index suggestions, lint schema issues, and export SQL, Prisma, Drizzle, TypeScript, and DBML.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Real-Time Collaboration, Version History &amp; 34+ Templates</h2>
+          <ul>
+            <li><strong>Multiplayer &amp; Sharing:</strong> Sign in with Email, Google, or GitHub to invite Editors/Viewers, share public links, view live cursors, and pin comments to specific diagram pages or database tables.</li>
+            <li><strong>Version History &amp; Visual Diff:</strong> Automatic checkpoints and manual snapshots with detailed diffs and 1-click restore for both Diagrams and Databases.</li>
+            <li><strong>34+ Ready-to-Use Templates:</strong> 8 Diagram templates (OAuth2 Sequence, Parallel Order Activity, Order State Machine, Event-Driven Microservices, Fullstack Cloud, UML Class, Use Case, Login Flowchart) and 26 Database ERD templates across 8 industries.</li>
+          </ul>
+        </section>
+
         <nav>
           <a href="https://tupleloom.id.vn/app">Open Workspace</a> ·
           <a href="https://tupleloom.id.vn/uml-diagram">UML 2.5 Diagram Studio</a> ·
           <a href="https://tupleloom.id.vn/erd-sql">ERD &amp; Live SQL Playground</a> ·
           <a href="https://tupleloom.id.vn/mermaid-plantuml">Mermaid &amp; PlantUML Editor</a> ·
-          <a href="https://tupleloom.id.vn/templates">34+ Templates</a>
+          <a href="https://tupleloom.id.vn/templates">34+ Templates</a> ·
+          <a href="https://tupleloom.id.vn/llms.txt">llms.txt</a>
         </nav>
       </main>
-    </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
